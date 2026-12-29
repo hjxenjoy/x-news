@@ -38,6 +38,40 @@ function validateItem(file, item, field) {
       fail(file, `${field}.source_url 只接受 http 或 https`);
     }
   }
+  for (const key of ["source_account", "source_name", "excerpt", "verification", "developer_note"]) {
+    if (item[key] !== undefined) {
+      requireString(file, item[key], `${field}.${key}`);
+    }
+  }
+  if (item.image !== undefined) {
+    if (!item.image || typeof item.image !== "object" || Array.isArray(item.image)) {
+      fail(file, `${field}.image 必须是对象`);
+    }
+    requireString(file, item.image.src, `${field}.image.src`);
+    const src = item.image.src;
+    if (!(src.startsWith("/media/") && !src.includes(".."))) {
+      let parsed;
+      try {
+        parsed = new URL(src);
+      } catch {
+        fail(file, `${field}.image.src 必须是 /media/ 路径或合法 URL`);
+      }
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+        fail(file, `${field}.image.src 只接受 /media/、http 或 https`);
+      }
+    }
+  }
+  if (item.engagement !== undefined) {
+    if (!item.engagement || typeof item.engagement !== "object" || Array.isArray(item.engagement)) {
+      fail(file, `${field}.engagement 必须是对象`);
+    }
+    for (const key of ["likes", "reposts", "replies", "views"]) {
+      const value = item.engagement[key];
+      if (value !== undefined && (!Number.isInteger(value) || value < 0)) {
+        fail(file, `${field}.engagement.${key} 必须是非负整数`);
+      }
+    }
+  }
 }
 
 function validateReport(file, report) {

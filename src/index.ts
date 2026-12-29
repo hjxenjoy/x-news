@@ -50,12 +50,12 @@ async function listReports(db: D1Database, kind?: ReportKind): Promise<ReportLis
   return (result.results ?? []).map(listItem);
 }
 
-async function latestByKind(db: D1Database): Promise<Record<ReportKind, ReportListItem | undefined>> {
+async function latestByKind(db: D1Database): Promise<Record<ReportKind, Report | undefined>> {
   const latest = {
     daily: undefined,
     weekly: undefined,
     monthly: undefined,
-  } as Record<ReportKind, ReportListItem | undefined>;
+  } as Record<ReportKind, Report | undefined>;
 
   for (const kind of KINDS) {
     const row = await db
@@ -65,7 +65,7 @@ async function latestByKind(db: D1Database): Promise<Record<ReportKind, ReportLi
       )
       .bind(kind)
       .first<ReportRow>();
-    latest[kind] = row ? listItem(row) : undefined;
+    latest[kind] = row ? parseReport(JSON.parse(row.body_json) as unknown) : undefined;
   }
   return latest;
 }
@@ -215,7 +215,8 @@ async function serveAsset(request: Request, env: Env): Promise<Response | null> 
   if (
     url.pathname === "/styles.css" ||
     url.pathname === "/favicon.svg" ||
-    url.pathname === "/robots.txt"
+    url.pathname === "/robots.txt" ||
+    url.pathname.startsWith("/media/")
   ) {
     return env.ASSETS.fetch(request);
   }

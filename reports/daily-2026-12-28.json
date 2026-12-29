@@ -14,19 +14,62 @@
         "title": "Google AI Studio 将支持从各类编程智能体免费部署应用（早期测试中）",
         "summary": "Google AI Studio 团队的 Logan Kilpatrick 预告，之后可以从 Antigravity、Codex、Claude Code、OpenCode 等编程智能体把应用部署到 Google AI Studio，且完全免费。目前处于早期访问测试阶段，没有上线日期、额度和限制。 核对：Google 员工本人的预告，不是正式发布。",
         "source_url": "https://x.com/OfficialLoganK/status/2137237622418530322",
-        "timestamp": "2026-12-28 01:22 北京时间"
+        "timestamp": "2026-12-28 01:22 北京时间",
+        "source_account": "@OfficialLoganK",
+        "source_name": "Logan Kilpatrick",
+        "excerpt": "You will soon be able to deploy to @GoogleAIStudio from the (coding) agent of your choice (Antigravity, Codex, Claude Code, Open Code, etc) completely for free!! Stay tuned, in early access testing now, but can't wait for this to land : )",
+        "engagement": {
+          "likes": 10773,
+          "reposts": 479,
+          "replies": 912,
+          "views": 831631
+        },
+        "verification": "Google 员工本人预告，不是正式发布",
+        "developer_note": "目前没有上线日期、额度和限制。现有 Cloudflare 或 Vercel 部署不必因此调整。"
       },
       {
         "title": "Unsloth 发布 Dynamic v3.5 量化算法和 Qwen4-35B-A3B GGUF",
         "summary": "Unsloth 发布动态量化算法 Unsloth Dynamic v3.5，首批用于 Qwen4-35B-A3B 的 GGUF。Unsloth 称这些量化版本在 Terminal Bench 4.1、DeepSWE 等基准上表现最好，思考长度最接近完整模型，可在 16GB 内存上运行。 核对：已对照 Unsloth 文档和 Hugging Face 模型页（Apache 2.0）。基准成绩为 Unsloth 自测。",
         "source_url": "https://x.com/UnslothAI/status/2137572385423606208",
-        "timestamp": "2026-12-28 23:32 北京时间"
+        "timestamp": "2026-12-28 23:32 北京时间",
+        "source_account": "@UnslothAI",
+        "source_name": "Unsloth AI",
+        "excerpt": "Today, we're releasing the strongest Qwen4 GGUFs! Introducing Unsloth Dynamic v3.5. Our Qwen4 35B GGUFs top Terminal Bench 4.1, DeepSWE & more benchmarks. Thinking length is also closest to full model. Run on 16GB RAM.",
+        "image": {
+          "src": "/media/daily-unsloth.jpg",
+          "alt": "Unsloth 发布帖配图：Dynamic v3.5 Qwen4 GGUF 基准图",
+          "credit": "来源 X 帖配图"
+        },
+        "engagement": {
+          "likes": 3480,
+          "reposts": 313,
+          "replies": 142,
+          "views": 245560
+        },
+        "verification": "已对照 Unsloth 文档和 Hugging Face 模型页；基准为 Unsloth 自测",
+        "developer_note": "本地跑 Qwen4-35B-A3B 时，可对比 Dynamic v3.5 量化，并用自己的任务验证。"
       },
       {
         "title": "Tablextract：39 KB 的开源表格抽取模型",
         "summary": "作者发布 39 KB 的小模型 Tablextract，把格式混乱的 HTML 和 PDF 表格转成 JSON，支持合并单元格、多层表头和残缺表格，可离线或在浏览器中运行，MIT 许可。 核对：「超过 Claude」等对比来自作者自己的基准，未找到独立评测。",
         "source_url": "https://x.com/aadithyanr_/status/2137224409836560438",
-        "timestamp": "2026-12-28 00:29 北京时间"
+        "timestamp": "2026-12-28 00:29 北京时间",
+        "source_account": "@aadithyanr_",
+        "source_name": "aadi",
+        "excerpt": "Introducing Tablextract. We built a 39 KB model that beats Claude at extracting PDF tables. It turns ridiculously messy HTML and PDF tables into clean JSON. Handles merged cells, nested headers & broken tables. Runs entirely offline, even in your browser. 100% open source. MIT licensed.",
+        "image": {
+          "src": "/media/daily-tablextract.jpg",
+          "alt": "Tablextract 发布视频封面",
+          "credit": "来源 X 帖视频封面"
+        },
+        "engagement": {
+          "likes": 748,
+          "reposts": 53,
+          "replies": 66,
+          "views": 54240
+        },
+        "verification": "「超过 Claude」等对比来自作者自己的基准，未找到独立评测",
+        "developer_note": "有批量抽表需求时再试；对比数字目前只有作者自测。"
       }
     ],
     "other_news": [
@@ -34,19 +77,57 @@
         "title": "Google DeepMind 为 Gemini 加入专门的密码分析防护",
         "summary": "Google DeepMind 开始在最新的 Gemini 模型（目前是 Carbon 和 Neon）上部署防护，阻止用 Gemini 破解广泛使用的加密方案。防御性安全工作、后量子迁移和密码学教学仍可使用。 核对：已对照 DeepMind 官方博客（2026-12-27）。未找到 DeepMind 官方 X 帖子，引用媒体报道帖。",
         "source_url": "https://x.com/9to5Google/status/2137256131961540997",
-        "timestamp": "2026-12-28 02:35 北京时间"
+        "timestamp": "2026-12-28 02:35 北京时间",
+        "source_account": "@9to5Google",
+        "source_name": "9to5Google",
+        "excerpt": "Google adding ‘cryptanalysis safeguards’ to Gemini Neon and Carbon",
+        "engagement": {
+          "likes": 90,
+          "reposts": 3,
+          "replies": 3,
+          "views": 7194
+        },
+        "verification": "已对照 DeepMind 官方博客；未找到 DeepMind 官方 X 帖，引用媒体报道帖",
+        "developer_note": "限制针对破解广泛使用加密的请求。防御性安全、后量子迁移和密码学教学仍可使用。"
       },
       {
         "title": "Mistral 确认 Vibe 云沙箱曾被入侵",
         "summary": "据转述，不明第三方访问了 2026 年 11 月 3 日和 4 日创建的少量 Vibe 沙箱，GitHub 源代码、上传文件、会话记录以及存放的 API 密钥、令牌或密码可能暴露。客户通知于 12 月 24 日发出。 核对：第三方转述，未找到 Mistral 官方 X 说明或公开安全公告。",
         "source_url": "https://x.com/Killa_RunaX/status/2137306050839601472",
-        "timestamp": "2026-12-28 05:54 北京时间"
+        "timestamp": "2026-12-28 05:54 北京时间",
+        "source_account": "@Killa_RunaX",
+        "source_name": "Killa Runa",
+        "excerpt": "Mistral AI just confirmed a cyberattack hit its Vibe Code and Vibe Work cloud sandboxes, and the worst part is that Mistral cannot tell affected users what was copied.",
+        "engagement": {
+          "likes": 17,
+          "reposts": 1,
+          "replies": 8,
+          "views": 1357
+        },
+        "verification": "第三方转述，未找到 Mistral 官方 X 说明或公开安全公告",
+        "developer_note": "若用过 11 月 3 日至 4 日的 Vibe 云沙箱，应检查并轮换其中保存过的凭据。"
       },
       {
         "title": "Cloudflare 推出 Autonomous WAF，识别 AI 智能体的探测行为",
         "summary": "Cloudflare 介绍 Autonomous WAF：观察站点几分钟内的流量变化，识别 AI 智能体探测带来的攻击活动和异常。 核对：Cloudflare 官方帖子。",
         "source_url": "https://x.com/Cloudflare/status/2137485346610844143",
-        "timestamp": "2026-12-28 17:46 北京时间"
+        "timestamp": "2026-12-28 17:46 北京时间",
+        "source_account": "@Cloudflare",
+        "source_name": "Cloudflare",
+        "excerpt": "AI agents probe applications with requests that look harmless one at a time. Autonomous WAF watches how a zone's traffic behaves over minutes, spots attack campaigns and anomalies.",
+        "image": {
+          "src": "/media/daily-cloudflare.png",
+          "alt": "Cloudflare 官方博客配图：Introducing Autonomous WAF",
+          "credit": "Cloudflare 官方博客"
+        },
+        "engagement": {
+          "likes": 180,
+          "reposts": 12,
+          "replies": 36,
+          "views": 23581
+        },
+        "verification": "Cloudflare 官方帖子",
+        "developer_note": "官方博客写明首发为封闭测试，默认告警并建议规则，不自动拦截流量。"
       }
     ]
   },
