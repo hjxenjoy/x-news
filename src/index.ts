@@ -247,7 +247,7 @@ export default {
       if (request.method === "GET" && reportMatch) {
         const report = await getReport(env.DB, reportMatch[1]);
         if (!report) {
-          return htmlResponse(renderNotFound(siteOrigin, "没有找到这份报告。"), 404);
+          return htmlResponse(renderNotFound(siteOrigin, "没有找到这份报告。", path), 404);
         }
         return htmlResponse(renderReport(report, siteOrigin));
       }
@@ -277,7 +277,10 @@ export default {
         return json({ error: "不支持的接口" }, 404);
       }
 
-      return htmlResponse(renderNotFound(env.SITE_ORIGIN || "https://x-news.silly-house.com"), 404);
+      return htmlResponse(
+        renderNotFound(env.SITE_ORIGIN || "https://x-news.silly-house.com", "没有找到这个页面。", path),
+        404,
+      );
     } catch (error) {
       const message = error instanceof Error ? error.message : "unknown error";
       console.error(JSON.stringify({ message: "request failed", error: message, path }));
@@ -285,7 +288,7 @@ export default {
         return json({ error: "服务器错误" }, 500);
       }
       return htmlResponse(
-        renderNotFound(env.SITE_ORIGIN || "https://x-news.silly-house.com", "页面暂时无法显示。"),
+        renderNotFound(env.SITE_ORIGIN || "https://x-news.silly-house.com", "页面暂时无法显示。", path),
         500,
       );
     }

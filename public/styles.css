@@ -155,6 +155,14 @@ main {
   font-size: 1.08rem;
 }
 
+.card h3 a,
+.archive-list a,
+.item .meta a {
+  display: inline-block;
+  min-height: 24px;
+  padding: 2px 0;
+}
+
 .card p,
 .item p {
   margin: 0;

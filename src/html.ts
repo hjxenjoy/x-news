@@ -23,11 +23,44 @@ function sampleBadge(isSample: boolean): string {
   return isSample ? `<span class="badge badge-sample">示例</span>` : "";
 }
 
+function keepDatesTogether(value: string): string {
+  return value.replace(/\d{4}-\d{2}-\d{2}/g, (date) => date.replaceAll("-", "\u2011"));
+}
+
+function displayText(value: string): string {
+  return escapeHtml(keepDatesTogether(value));
+}
+
+export function formatBeijingTime(value: string): string {
+  const match = value.match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})/);
+  if (!match) {
+    return keepDatesTogether(value);
+  }
+  return `${keepDatesTogether(match[1])} ${match[2]}`;
+}
+
+function navCurrent(path: string, href: string): boolean {
+  if (path === href) {
+    return true;
+  }
+  if (href === "/daily" && path.startsWith("/r/daily-")) {
+    return true;
+  }
+  if (href === "/weekly" && path.startsWith("/r/weekly-")) {
+    return true;
+  }
+  if (href === "/monthly" && path.startsWith("/r/monthly-")) {
+    return true;
+  }
+  return false;
+}
+
 function layout(options: {
   title: string;
   path: string;
   body: string;
   siteOrigin: string;
+  canonicalPath?: string;
 }): string {
   const nav = [
     ["/", "首页"],
@@ -36,10 +69,13 @@ function layout(options: {
     ["/monthly", "月报"],
   ]
     .map(([href, label]) => {
-      const current = options.path === href ? ` aria-current="page"` : "";
+      const current = navCurrent(options.path, href) ? ` aria-current="page"` : "";
       return `<a href="${href}"${current}>${label}</a>`;
     })
     .join("");
+  const canonical = options.canonicalPath
+    ? `<link rel="canonical" href="${escapeHtml(options.siteOrigin + options.canonicalPath)}">`
+    : "";
 
   return `<!DOCTYPE html>
 <html lang="zh-CN">
@@ -48,7 +84,7 @@ function layout(options: {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(options.title)}</title>
   <meta name="description" content="AI 资讯日报、周报和月报。公开阅读，无需登录。">
-  <link rel="canonical" href="${escapeHtml(options.siteOrigin + (options.path || "/"))}">
+  ${canonical}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
 </head>
@@ -79,8 +115,8 @@ function reportMeta(report: ReportListItem): string {
   return `<p class="meta">
     <span class="badge badge-kind">${kindLabel(report.kind)}</span>
     ${sampleBadge(report.is_sample)}
-    <span>覆盖 ${escapeHtml(period)}</span>
-    <span>发布 ${escapeHtml(report.published_at)}</span>
+    <span>覆盖 ${displayText(period)}</span>
+    <span>发布 ${escapeHtml(formatBeijingTime(report.published_at))}</span>
   </p>`;
 }
 
@@ -92,7 +128,7 @@ function reportCard(report: ReportListItem | undefined, kind: ReportKind): strin
     </article>`;
   }
   return `<article class="card">
-    <h3><a href="/r/${escapeHtml(report.slug)}">${escapeHtml(report.title)}</a></h3>
+    <h3><a href="/r/${escapeHtml(report.slug)}">${displayText(report.title)}</a></h3>
     ${reportMeta(report)}
   </article>`;
 }
@@ -104,6 +140,7 @@ export function renderHome(
   return layout({
     title: "AI 资讯报告",
     path: "/",
+    canonicalPath: "/",
     siteOrigin,
     body: `<section class="hero">
       <h2>最新报告</h2>
@@ -129,7 +166,7 @@ export function renderArchive(
         ${reports
           .map(
             (report) => `<li>
-              <a href="/r/${escapeHtml(report.slug)}">${escapeHtml(report.title)}</a>
+              <a href="/r/${escapeHtml(report.slug)}">${displayText(report.title)}</a>
               ${reportMeta(report)}
             </li>`,
           )
@@ -139,6 +176,7 @@ export function renderArchive(
   return layout({
     title: `${kindLabel(kind)}归档 · AI 资讯报告`,
     path: `/${kind}`,
+    canonicalPath: `/${kind}`,
     siteOrigin,
     body: `<section class="hero">
       <h2>${kindLabel(kind)}归档</h2>
@@ -152,10 +190,10 @@ function renderItem(item: Report["sections"]["new_models"][number]): string {
   const source = item.source_url
     ? `<a href="${escapeHtml(item.source_url)}" rel="noopener noreferrer">${escapeHtml(item.source_url)}</a>`
     : "未提供来源链接";
-  const timestamp = item.timestamp ? escapeHtml(item.timestamp) : "未提供时间";
+  const timestamp = item.timestamp ? escapeHtml(formatBeijingTime(item.timestamp)) : "未提供时间";
   return `<article class="item">
-    <h3>${escapeHtml(item.title)}</h3>
-    <p>${escapeHtml(item.summary)}</p>
+    <h3>${displayText(item.title)}</h3>
+    <p>${displayText(item.summary)}</p>
     <p class="meta"><span>来源 ${source}</span><span>北京时间 ${timestamp}</span></p>
   </article>`;
 }
@@ -182,23 +220,24 @@ export function renderReport(report: Report, siteOrigin: string): string {
     </section>`;
   }).join("");
 
-  const facts = report.closing.facts.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+  const facts = report.closing.facts.map((item) => `<li>${displayText(item)}</li>`).join("");
   const opinions = report.closing.opinions
-    .map((item) => `<li>${escapeHtml(item)}</li>`)
+    .map((item) => `<li>${displayText(item)}</li>`)
     .join("");
 
   return layout({
     title: `${report.title} · AI 资讯报告`,
     path: `/r/${report.slug}`,
+    canonicalPath: `/r/${report.slug}`,
     siteOrigin,
     body: `${sampleNotice}
     <article class="report">
-      <h2>${escapeHtml(report.title)}</h2>
+      <h2>${displayText(report.title)}</h2>
       ${reportMeta(report)}
       ${sections}
       <section class="closing">
         <h2>综述与分析</h2>
-        <p>${escapeHtml(report.closing.summary)}</p>
+        <p>${displayText(report.closing.summary)}</p>
         <div class="split">
           <section class="fact-box">
             <h3>事实</h3>
@@ -217,10 +256,11 @@ export function renderReport(report: Report, siteOrigin: string): string {
 export function renderNotFound(
   siteOrigin: string,
   message = "没有找到这个页面。",
+  path = "",
 ): string {
   return layout({
     title: "未找到 · AI 资讯报告",
-    path: "",
+    path,
     siteOrigin,
     body: `<section class="hero"><h2>未找到</h2><p>${escapeHtml(message)}</p></section>`,
   });
