@@ -12,49 +12,177 @@
         "title": "Anthropic 发布 Claude Opus 5.6 和 Claude Sonnet 5.6",
         "summary": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6，称两者在编程、分析和设计上比上一代更强。官方更新日志标注 12 月 21 日（美国时间）正式可用；API 价格与 5.5 相同；Sonnet 5.6 思考始终开启；结构化输出不再保证符合 schema。两者可用于 Claude Code，并已在 GitHub Copilot 正式可用。 核对：已对照 Claude 官方更新日志。",
         "source_url": "https://x.com/claudeai/status/2135097185549070631",
-        "timestamp": "2026-12-22 03:36 北京时间"
+        "timestamp": "2026-12-22 03:36 北京时间",
+        "source_account": "@claudeai",
+        "source_name": "Claude",
+        "excerpt": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6, two much more intelligent models for coding, analysis, and design, with strong safeguards in high-risk areas.",
+        "image": {
+          "src": "/media/weekly-claude-56.jpg",
+          "alt": "Anthropic 官方发布页配图：Claude Opus 5.6 与 Claude Sonnet 5.6",
+          "credit": "Anthropic 官方发布页"
+        },
+        "engagement": {
+          "likes": 102709,
+          "reposts": 10101,
+          "replies": 4202,
+          "views": 17449939
+        },
+        "verification": "已对照 Claude 官方更新日志",
+        "developer_note": "价格与 5.5 相同，但 Sonnet 5.6 思考始终开启，结构化输出不再保证符合 schema，切换前需要实测。"
       },
       {
         "title": "OpenAI 推出 Voyager 计划，首个模型 GPT-Ada 仅向合作伙伴开放",
         "summary": "OpenAI 推出 Voyager 计划，首个模型 GPT-Ada 在早期测试中用于芯片设计、内核优化、软件工程、游戏开发等领域。未公布公开价格和全面开放日期。 核对：GitHub 称 GPT-Ada 在 Copilot 中向少量客户私有预览。",
         "source_url": "https://x.com/OpenAI/status/2135014448427565210",
-        "timestamp": "2026-12-21 22:08 北京时间"
+        "timestamp": "2026-12-21 22:08 北京时间",
+        "source_account": "@OpenAI",
+        "source_name": "OpenAI",
+        "excerpt": "We are extending the frontier of AI beyond our lab with a new program, OpenAI Voyager. The first model in this program is GPT-Ada.",
+        "image": {
+          "src": "/media/weekly-voyager.jpg",
+          "alt": "OpenAI 官方发布页配图：OpenAI Voyager",
+          "credit": "OpenAI 官方发布页"
+        },
+        "engagement": {
+          "likes": 55803,
+          "reposts": 6077,
+          "replies": 3054,
+          "views": 12572385
+        },
+        "verification": "GitHub 称 GPT-Ada 在 Copilot 中向少量客户私有预览",
+        "developer_note": "普通开发者目前拿不到 GPT-Ada，现阶段不影响选型。"
       },
       {
         "title": "OpenAI 发布 GPT-6.2 Cyber",
         "summary": "OpenAI 称 GPT-6.2 Cyber 是自家最擅长发现漏洞、编写补丁并对修复做红队测试的模型，同时扩大 Daybreak Blue 测试范围。 核对：定向开放的安全模型。",
         "source_url": "https://x.com/OpenAI/status/2135114759423078503",
-        "timestamp": "2026-12-22 04:46 北京时间"
+        "timestamp": "2026-12-22 04:46 北京时间",
+        "source_account": "@OpenAI",
+        "source_name": "OpenAI",
+        "excerpt": "Introducing GPT-6.2 Cyber—our best model for finding exploits, writing patches, and red teaming those fixes before release.",
+        "image": {
+          "src": "/media/weekly-gpt-cyber.jpg",
+          "alt": "OpenAI 发布帖配图：GPT-6.2 Cyber ExploitBench Plus",
+          "credit": "来源 X 帖配图"
+        },
+        "engagement": {
+          "likes": 11312,
+          "reposts": 844,
+          "replies": 754,
+          "views": 2169997
+        },
+        "verification": "定向开放的安全模型",
+        "developer_note": "定向开放，普通开发者现阶段用不到。"
       },
       {
         "title": "月之暗面发布 Kimi K3.2 Flash",
         "summary": "Kimi 首个 Flash 模型，主打速度和成本，100 万 token 上下文，原生支持图片和视频输入，在 Kimi Work、Kimi Code、Kimi.ai 和 Kimi App 上线。官方博客：API 定价每百万输入 0.30 美元、输出 1.20 美元；API 和权重将在接下来几周开放；难题上仍不如 K3.1 Pro。 核对：已对照 Kimi 官方技术博客。",
         "source_url": "https://x.com/Kimi_Moonshot/status/2135195945151471724",
-        "timestamp": "2026-12-22 10:09 北京时间"
+        "timestamp": "2026-12-22 10:09 北京时间",
+        "source_account": "@Kimi_Moonshot",
+        "source_name": "Kimi.ai",
+        "excerpt": "Meet Kimi K3.2 Flash — our first Flash model for everyday work, built for speed and cost efficiency. 1M context. Native image & video inputs.",
+        "image": {
+          "src": "/media/weekly-kimi.jpg",
+          "alt": "Kimi 发布帖配图：K3.2 Flash",
+          "credit": "来源 X 帖配图"
+        },
+        "engagement": {
+          "likes": 12595,
+          "reposts": 1154,
+          "replies": 567,
+          "views": 1737149
+        },
+        "verification": "已对照 Kimi 官方技术博客",
+        "developer_note": "发布时 API 和权重尚未开放。开放后适合用高频任务与 K3.1 Pro 对比成本。"
       },
       {
         "title": "Mistral 发布 Voxtral 3.1 语音模型",
         "summary": "Mistral 发布 Voxtral 3.1 多语言转写和语音模型，面向需要把录音保留在欧洲、美国或自有服务器上的团队。 核对：Mistral 官方帖子，未进一步核对发布页。",
         "source_url": "https://x.com/MistralAI/status/2135110060615356871",
-        "timestamp": "2026-12-22 04:28 北京时间"
+        "timestamp": "2026-12-22 04:28 北京时间",
+        "source_account": "@MistralAI",
+        "source_name": "Mistral",
+        "excerpt": "Introducing Voxtral 3.1, multilingual transcription and speech models for AI natives, and for enterprise teams that need their calls, meetings and recordings kept in Europe, in the US or on their own servers.",
+        "image": {
+          "src": "/media/weekly-voxtral.jpg",
+          "alt": "Mistral 发布视频封面：Voxtral 3.1",
+          "credit": "来源 X 帖视频封面"
+        },
+        "engagement": {
+          "likes": 4043,
+          "reposts": 357,
+          "replies": 174,
+          "views": 240819
+        },
+        "verification": "Mistral 官方帖子，未进一步核对发布页",
+        "developer_note": "面向需要把录音留在欧洲、美国或自有服务器上的团队。"
       },
       {
         "title": "智谱 GLM-5.4 开放权重",
         "summary": "GLM-5.4 是智谱首个基于 Loop Transformer 架构的旗舰模型，支持 SGLang、vLLM、TokenSpeed 和 Transformers 部署。 核对：已对照 Hugging Face 模型页，最后更新时间与帖子吻合。",
         "source_url": "https://x.com/Zai_org/status/2135764857261838341",
-        "timestamp": "2026-12-23 23:49 北京时间"
+        "timestamp": "2026-12-23 23:49 北京时间",
+        "source_account": "@Zai_org",
+        "source_name": "Z.ai",
+        "excerpt": "GLM-5.4 is now open-weight. It is our first flagship model built on the Loop Transformer architecture, and supports deployment with SGLang, vLLM, TokenSpeed, and Transformers.",
+        "image": {
+          "src": "/media/weekly-glm.jpg",
+          "alt": "智谱发布帖配图：GLM-5.4 Loop Transformer 架构图",
+          "credit": "来源 X 帖配图"
+        },
+        "engagement": {
+          "likes": 11916,
+          "reposts": 1212,
+          "replies": 403,
+          "views": 637409
+        },
+        "verification": "已对照 Hugging Face 模型页",
+        "developer_note": "权重已开放，可用 SGLang、vLLM、TokenSpeed 或 Transformers 部署。"
       },
       {
         "title": "腾讯发布开源模型 Hy4.1 flash",
         "summary": "Hy4.1 flash 相比 Hy4 flash 更擅长文档、表格、幻灯片和前端生成，OSWorld 2.1 任务成功率 74.9%。权重已开放，vLLM 和 SGLang 首日支持。 核对：Hugging Face 模型存在，许可证为 tencent-hy-license。基准为腾讯自报。",
         "source_url": "https://x.com/TencentHunyuan/status/2135963306020180200",
-        "timestamp": "2026-12-24 12:58 北京时间"
+        "timestamp": "2026-12-24 12:58 北京时间",
+        "source_account": "@TencentHunyuan",
+        "source_name": "Tencent Hy",
+        "excerpt": "Hy4.1 flash is here, a major upgrade over Hy4 flash! Everyday productivity: Stronger at editing slides, working with documents, and handling spreadsheets. Open weights available now, with day-0 support in vLLM and SGLang.",
+        "image": {
+          "src": "/media/weekly-hy41.jpg",
+          "alt": "腾讯混元发布帖配图：Hy4.1 flash",
+          "credit": "来源 X 帖配图"
+        },
+        "engagement": {
+          "likes": 3135,
+          "reposts": 303,
+          "replies": 173,
+          "views": 222308
+        },
+        "verification": "Hugging Face 模型存在，许可证为 tencent-hy-license；基准为腾讯自报",
+        "developer_note": "商用前需确认腾讯自己的许可证条款。"
       },
       {
         "title": "蚂蚁百灵开源 Ling-3.3-flash",
         "summary": "原生多模态 MoE 模型，总参数 560B，每 token 激活 25B，上下文 100 万 token，API 即将推出。 核对：Hugging Face 模型存在，MIT 许可。",
         "source_url": "https://x.com/AntLingAGI/status/2136548667024883920",
-        "timestamp": "2026-12-26 03:44 北京时间"
+        "timestamp": "2026-12-26 03:44 北京时间",
+        "source_account": "@AntLingAGI",
+        "source_name": "Ant Ling",
+        "excerpt": "Today we’re open-sourcing Ling-3.3-flash, a native multimodal MoE model with 560B total parameters, 25B active per token and a 1M-token context window. API coming soon.",
+        "image": {
+          "src": "/media/weekly-ling.jpg",
+          "alt": "蚂蚁百灵发布帖配图：Ling-3.3-flash",
+          "credit": "来源 X 帖配图"
+        },
+        "engagement": {
+          "likes": 5258,
+          "reposts": 432,
+          "replies": 237,
+          "views": 2030574
+        },
+        "verification": "Hugging Face 模型存在，MIT 许可",
+        "developer_note": "权重已开源，API 当时尚未推出。"
       }
     ],
     "new_harnesses": [
@@ -62,37 +190,109 @@
         "title": "Pi 团队发布 Pi Roam 公开测试版",
         "summary": "Pi Roam 是 Pi 的桌面应用，带生成式界面，在本机安装服务后可从任何浏览器访问，可按角色邀请他人加入，全部由插件构成，完全开源，与 Pi CLI 相互独立。12-26 Pi 作者发布了电脑操作插件。 核对：第三方称其为公开 alpha 且测试版尚无沙箱，需自行确认。",
         "source_url": "https://x.com/pidotdev/status/2135086931742728508",
-        "timestamp": "2026-12-22 02:56 北京时间"
+        "timestamp": "2026-12-22 02:56 北京时间",
+        "source_account": "@pidotdev",
+        "source_name": "Pi",
+        "excerpt": "Pi Roam is a desktop app for Pi that includes a generative UI. It also installs a server on the same machine that allows you to access Pi as long as that machine is on, from any device with an internet browser. Pi Roam is fully open source.",
+        "image": {
+          "src": "/media/weekly-pi-roam.png",
+          "alt": "Pi 官方网站分享图",
+          "credit": "Pi 官方网站"
+        },
+        "engagement": {
+          "likes": 1753,
+          "reposts": 91,
+          "replies": 43,
+          "views": 95568
+        },
+        "verification": "第三方称其为公开 alpha 且测试版尚无沙箱，需自行确认",
+        "developer_note": "邀请他人或连接多台机器前，先确认测试版的权限和隔离方式。"
       },
       {
         "title": "Mistral 为 Vibe 发布改进后的 Harness",
         "summary": "Mistral 称在 Artificial Analysis Coding Agent Index 上，Nano 从 31 升到 42，Flash 从 43 升到 47。 核对：成绩为 Mistral 自报。",
         "source_url": "https://x.com/MistralAI/status/2136113685974421903",
-        "timestamp": "2026-12-24 22:56 北京时间"
+        "timestamp": "2026-12-24 22:56 北京时间",
+        "source_account": "@MistralAI",
+        "source_name": "Mistral",
+        "excerpt": "One week after Mistral 5, we are releasing a better harness for Vibe. Nano: 31 → 42. Flash: 43 → 47. Scores on the Artificial Analysis Coding Agent Index.",
+        "image": {
+          "src": "/media/weekly-mistral-harness.jpg",
+          "alt": "Mistral 发布帖配图：Vibe Harness 成绩",
+          "credit": "来源 X 帖配图"
+        },
+        "engagement": {
+          "likes": 6379,
+          "reposts": 498,
+          "replies": 482,
+          "views": 601770
+        },
+        "verification": "成绩为 Mistral 自报",
+        "developer_note": "指数变化来自厂商自报，换用前宜用自己的仓库任务核对。"
       },
       {
         "title": "Codex CLI 0.180.0",
         "summary": "codex exec 和 codex review 支持 --effort；符合条件的 workspace-write 会话默认自动审批审查；可跟踪长时间运行的 MCP 任务；修复 Linux 沙箱权限问题等。 核对：来源为 GitHub 发布页，未找到对应官方 X 帖子。",
         "source_url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
-        "timestamp": "2026-12-23 09:47 北京时间"
+        "timestamp": "2026-12-23 09:47 北京时间",
+        "source_account": "openai/codex",
+        "source_name": "GitHub",
+        "excerpt": "Set reasoning effort with --effort in codex exec and codex review. Eligible workspace-write sessions now default to automatic approval review. Codex can follow long-running MCP tasks to completion.",
+        "image": {
+          "src": "/media/weekly-codex.png",
+          "alt": "GitHub 发布页卡片：openai/codex 0.180.0",
+          "credit": "GitHub 发布页"
+        },
+        "verification": "来源为 GitHub 发布页，未找到对应官方 X 帖子",
+        "developer_note": "codex exec 和 codex review 可用 --effort；符合条件的 workspace-write 会话默认自动审批审查。"
       },
       {
         "title": "OpenCode 2.6.7",
         "summary": "更多 Responses API 模型可用 Persistent 模式；会话可导出为 Markdown 或 JSON；文件面板可预览本地 HTML；新增屏幕阅读器模式。 核对：来源为 GitHub 发布页，未找到对应官方 X 帖子。",
         "source_url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.7",
-        "timestamp": "2026-12-22 18:06 北京时间"
+        "timestamp": "2026-12-22 18:06 北京时间",
+        "source_account": "anomalyco/opencode",
+        "source_name": "GitHub",
+        "excerpt": "Persistent mode on more models. Export sessions as Markdown or JSON. Preview local HTML files inside Files. Screen-reader mode under Settings → Appearance.",
+        "image": {
+          "src": "/media/weekly-opencode.png",
+          "alt": "GitHub 发布页卡片：anomalyco/opencode v2.6.7",
+          "credit": "GitHub 发布页"
+        },
+        "verification": "来源为 GitHub 发布页，未找到对应官方 X 帖子",
+        "developer_note": "会话可导出为 Markdown 或 JSON，文件面板可预览本地 HTML。"
       },
       {
         "title": "Pi 1.11.0 和 1.12.0",
         "summary": "1.11.0 新增 Claude Opus 5.6、Sonnet 5.6 和 Gemini Helium，可声明决策模型和图像模型，长会话渲染更快。1.12.0 主要是修复，包括 semver 的中等风险 ReDoS。 核对：来源为 GitHub 发布页，未找到对应官方 X 帖子。",
         "source_url": "https://github.com/earendil-works/pi/releases/tag/v1.11.0",
-        "timestamp": "2026-12-22 06:24 北京时间（1.11.0）；2026-12-26 02:51 北京时间（1.12.0）"
+        "timestamp": "2026-12-22 06:24 北京时间（1.11.0）；2026-12-26 02:51 北京时间（1.12.0）",
+        "source_account": "earendil-works/pi",
+        "source_name": "GitHub",
+        "excerpt": "New models: Claude Opus 5.6 and Claude Sonnet 5.6 on the anthropic provider, and Gemini Helium. Decision and image models can be declared in models.json.",
+        "image": {
+          "src": "/media/weekly-pi.png",
+          "alt": "GitHub 发布页卡片：earendil-works/pi v1.11.0",
+          "credit": "GitHub 发布页"
+        },
+        "verification": "来源为 GitHub 发布页，未找到对应官方 X 帖子",
+        "developer_note": "1.12.0 含 semver 的中等风险 ReDoS 修复，升级时两版说明都要看。"
       },
       {
         "title": "DeepSeek Harness 0.4.0-rc.1（候选版本）",
         "summary": "新增会话全文搜索、辅助模型配置、多本地目录工作区；MCP 导入新增 Kimi Code、ZCode 和 Antigravity 来源；改进电脑操作和界面流畅度。 核对：预发布版本。来源为 GitHub 发布页，未找到对应官方 X 帖子。",
         "source_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1",
-        "timestamp": "2026-12-27 00:14 北京时间"
+        "timestamp": "2026-12-27 00:14 北京时间",
+        "source_account": "deepseek-ai/deepseek-harness",
+        "source_name": "GitHub",
+        "excerpt": "作为 0.4.0 系列的首个候选版本，本版本汇总了自 v0.3.0-rc.5 以来的主要用户和开发者相关变更。新增会话全文搜索、辅助模型配置，工作区支持配置多个本地目录。",
+        "image": {
+          "src": "/media/weekly-deepseek.png",
+          "alt": "GitHub 发布页卡片：deepseek-harness v0.4.0-rc.1",
+          "credit": "GitHub 发布页"
+        },
+        "verification": "预发布版本。来源为 GitHub 发布页，未找到对应官方 X 帖子",
+        "developer_note": "这是候选版本，建议等正式版，或先在非关键项目上试。"
       }
     ],
     "new_tools": [
@@ -100,25 +300,89 @@
         "title": "Claude 支持保存网站登录信息（测试版）",
         "summary": "Claude 可以保存网站登录信息并在任务需要时登录，默认每次登录需批准。在美国 Pro、Max、Ultra 套餐以测试版推出，支持 Mac 和 iOS。 核对：Anthropic 官方帖子。",
         "source_url": "https://x.com/claudeai/status/2135407515081064800",
-        "timestamp": "2026-12-23 00:10 北京时间"
+        "timestamp": "2026-12-23 00:10 北京时间",
+        "source_account": "@claudeai",
+        "source_name": "Claude",
+        "excerpt": "You can now save logins for the sites you use with Claude. When a task needs one, Claude can sign in and keep going. By default, you approve each sign-in.",
+        "image": {
+          "src": "/media/weekly-claude-logins.jpg",
+          "alt": "Claude 发布视频封面：保存网站登录信息",
+          "credit": "来源 X 帖视频封面"
+        },
+        "engagement": {
+          "likes": 13352,
+          "reposts": 634,
+          "replies": 698,
+          "views": 1345076
+        },
+        "verification": "Anthropic 官方帖子",
+        "developer_note": "测试版，默认每次登录需批准。目前面向美国 Pro、Max、Ultra，支持 Mac 和 iOS。"
       },
       {
         "title": "Claude 3D Builds 测试版",
         "summary": "描述一个物体，在模拟中试用，然后打印或自己制作。 核对：Anthropic 官方帖子。",
         "source_url": "https://x.com/claudeai/status/2135497794446372898",
-        "timestamp": "2026-12-23 06:08 北京时间"
+        "timestamp": "2026-12-23 06:08 北京时间",
+        "source_account": "@claudeai",
+        "source_name": "Claude",
+        "excerpt": "Claude 3D Builds is now in beta. Describe an object, try it out in a simulation, then print it or build it yourself.",
+        "image": {
+          "src": "/media/weekly-claude-3d.jpg",
+          "alt": "Claude 发布视频封面：3D Builds",
+          "credit": "来源 X 帖视频封面"
+        },
+        "engagement": {
+          "likes": 23012,
+          "reposts": 1504,
+          "replies": 780,
+          "views": 3088336
+        },
+        "verification": "Anthropic 官方帖子",
+        "developer_note": "测试版功能，适合先用简单物体验证描述、仿真和导出流程。"
       },
       {
         "title": "OpenAI Agents API 测试版加入三个预置智能体",
         "summary": "提供可定制的预置智能体，分别用于 CI 故障诊断、代码审查和安全审查。 核对：OpenAI 官方帖子。",
         "source_url": "https://x.com/OpenAIDevs/status/2135824420178682339",
-        "timestamp": "2026-12-24 03:46 北京时间"
+        "timestamp": "2026-12-24 03:46 北京时间",
+        "source_account": "@OpenAIDevs",
+        "source_name": "OpenAI Developers",
+        "excerpt": "We’re bringing what they learned to the Agents API beta with three prebuilt agents you can customize for CI diagnosis, code review, and security review.",
+        "image": {
+          "src": "/media/weekly-agents-api.jpg",
+          "alt": "OpenAI Developers 发布视频封面：Agents API 预置智能体",
+          "credit": "来源 X 帖视频封面"
+        },
+        "engagement": {
+          "likes": 1358,
+          "reposts": 88,
+          "replies": 228,
+          "views": 203864
+        },
+        "verification": "OpenAI 官方帖子",
+        "developer_note": "三个预置智能体可定制，分别用于 CI 故障诊断、代码审查和安全审查。"
       },
       {
         "title": "ChatGPT 和 Codex 增强声音生成",
         "summary": "可生成并叠加音效、环境声、器乐和语音，输出高保真立体声。 核对：OpenAI 官方帖子。",
         "source_url": "https://x.com/OpenAIDevs/status/2135893530501685493",
-        "timestamp": "2026-12-24 08:21 北京时间"
+        "timestamp": "2026-12-24 08:21 北京时间",
+        "source_account": "@OpenAIDevs",
+        "source_name": "OpenAI Developers",
+        "excerpt": "We’ve improved sound generation in ChatGPT and Codex. Generate and layer realistic audio effects, ambience, instrumental music, and speech in high-fidelity stereo for your games, videos, and worlds.",
+        "image": {
+          "src": "/media/weekly-sound.jpg",
+          "alt": "OpenAI Developers 发布视频封面：声音生成",
+          "credit": "来源 X 帖视频封面"
+        },
+        "engagement": {
+          "likes": 18886,
+          "reposts": 1536,
+          "replies": 884,
+          "views": 6002318
+        },
+        "verification": "OpenAI 官方帖子",
+        "developer_note": "可叠加音效、环境声、器乐和语音，输出高保真立体声。"
       }
     ],
     "other_news": [
@@ -126,25 +390,79 @@
         "title": "Sam Altman 提议设立联邦 AI 监管机构",
         "summary": "Altman 称模型在一些重要方面已比人更聪明，提议设立联邦机构，保护人们免受严重伤害并确保广泛获得 AI 及其好处。 核对：本人帖子。",
         "source_url": "https://x.com/sama/status/2135841878721589325",
-        "timestamp": "2026-12-24 04:56 北京时间"
+        "timestamp": "2026-12-24 04:56 北京时间",
+        "source_account": "@sama",
+        "source_name": "Sam Altman",
+        "excerpt": "This is an urgent moment for AI. Models are now smarter than people in some important ways, and this is a qualitative shift that requires the attention of the federal government.",
+        "engagement": {
+          "likes": 54281,
+          "reposts": 7094,
+          "replies": 11206,
+          "views": 16130239
+        },
+        "verification": "本人帖子",
+        "developer_note": "这是监管提议，不是已生效规则，不影响当前模型接入。"
       },
       {
         "title": "Anthropic 试点限制 AI 自我改进的速度",
         "summary": "14 天内，一个新的内部前沿模型可用于安全和其他工作，但不能用于构建更强的模型。Anthropic 公开了试点经验。 核对：Anthropic 官方帖子。",
         "source_url": "https://x.com/AnthropicAI/status/2135163825662177436",
-        "timestamp": "2026-12-22 08:01 北京时间"
+        "timestamp": "2026-12-22 08:01 北京时间",
+        "source_account": "@AnthropicAI",
+        "source_name": "Anthropic",
+        "excerpt": "We recently piloted a speed limit on AI self-improvement. For 14 days, a new internal frontier model could be used for safety and other work, but not for building more capable models.",
+        "image": {
+          "src": "/media/weekly-anthropic-speed.jpg",
+          "alt": "Anthropic 官方文章配图：Piloting a speed limit on AI self-improvement",
+          "credit": "Anthropic 官方文章"
+        },
+        "engagement": {
+          "likes": 4424,
+          "reposts": 344,
+          "replies": 805,
+          "views": 1157182
+        },
+        "verification": "Anthropic 官方帖子",
+        "developer_note": "这是内部试点经验分享，不是面向开发者的产品变更。"
       },
       {
         "title": "Mistral 成立科研团队 Mistral Discovery",
         "summary": "Mistral 宣布成立科研团队，目标是以开放方式构建加速科学研究的 AI。 核对：Mistral 官方帖子。",
         "source_url": "https://x.com/MistralAI/status/2135411818650534072",
-        "timestamp": "2026-12-23 00:27 北京时间"
+        "timestamp": "2026-12-23 00:27 北京时间",
+        "source_account": "@MistralAI",
+        "source_name": "Mistral",
+        "excerpt": "Introducing Mistral Discovery, our new research team with one goal: build the AI that accelerates science, in the open, for researchers everywhere.",
+        "image": {
+          "src": "/media/weekly-mistral-discovery.jpg",
+          "alt": "Mistral 发布视频封面：Mistral Discovery",
+          "credit": "来源 X 帖视频封面"
+        },
+        "engagement": {
+          "likes": 19733,
+          "reposts": 2923,
+          "replies": 492,
+          "views": 938389
+        },
+        "verification": "Mistral 官方帖子",
+        "developer_note": "科研团队成立公告，不是新模型或新 API 发布。"
       },
       {
         "title": "OpenAI 在假期期间多次重置 Codex 用量限制",
         "summary": "Tibo 表示一次重置已完成，第二天还会再重置一次，在太平洋时间下午 4 点前生效，即北京时间次日早上 8 点前。 核对：本人帖子。",
         "source_url": "https://x.com/thsottiaux/status/2136995950824673692",
-        "timestamp": "2026-12-27 09:21 北京时间"
+        "timestamp": "2026-12-27 09:21 北京时间",
+        "source_account": "@thsottiaux",
+        "source_name": "Tibo",
+        "excerpt": "Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4pm PST.",
+        "engagement": {
+          "likes": 19947,
+          "reposts": 938,
+          "replies": 3390,
+          "views": 3970436
+        },
+        "verification": "本人帖子",
+        "developer_note": "用量重置是临时安排，生效时间按帖中太平洋时间下午 4 点，即北京时间次日早上 8 点前。"
       }
     ]
   },

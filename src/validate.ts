@@ -1,4 +1,11 @@
-import type { Report, ReportItem, ReportKind, ReportSections } from "./types";
+import type {
+  Report,
+  ReportEngagement,
+  ReportImage,
+  ReportItem,
+  ReportKind,
+  ReportSections,
+} from "./types";
 
 const KINDS = new Set<ReportKind>(["daily", "weekly", "monthly"]);
 const SLUG_RE =
@@ -46,6 +53,71 @@ function optionalUrl(value: unknown, field: string): string | undefined {
   return url;
 }
 
+function optionalText(value: unknown, field: string): string | undefined {
+  if (value === undefined || value === null || value === "") {
+    return undefined;
+  }
+  return requireString(value, field);
+}
+
+function optionalCount(value: unknown, field: string): number | undefined {
+  if (value === undefined || value === null || value === "") {
+    return undefined;
+  }
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || !Number.isInteger(value)) {
+    throw new ReportValidationError(`${field} 必须是非负整数`);
+  }
+  return value;
+}
+
+function optionalImageSrc(value: unknown, field: string): string {
+  const src = requireString(value, field);
+  if (src.startsWith("/media/") && !src.includes("..") && !src.includes("\\")) {
+    return src;
+  }
+  return optionalUrl(src, field) ?? src;
+}
+
+function parseImage(value: unknown, field: string): ReportImage | undefined {
+  if (value === undefined || value === null || value === "") {
+    return undefined;
+  }
+  if (!isRecord(value)) {
+    throw new ReportValidationError(`${field} 必须是对象`);
+  }
+  const image: ReportImage = {
+    src: optionalImageSrc(value.src, `${field}.src`),
+  };
+  const alt = optionalText(value.alt, `${field}.alt`);
+  const credit = optionalText(value.credit, `${field}.credit`);
+  if (alt) {
+    image.alt = alt;
+  }
+  if (credit) {
+    image.credit = credit;
+  }
+  return image;
+}
+
+function parseEngagement(value: unknown, field: string): ReportEngagement | undefined {
+  if (value === undefined || value === null || value === "") {
+    return undefined;
+  }
+  if (!isRecord(value)) {
+    throw new ReportValidationError(`${field} 必须是对象`);
+  }
+  const engagement: ReportEngagement = {};
+  const likes = optionalCount(value.likes, `${field}.likes`);
+  const reposts = optionalCount(value.reposts, `${field}.reposts`);
+  const replies = optionalCount(value.replies, `${field}.replies`);
+  const views = optionalCount(value.views, `${field}.views`);
+  if (likes !== undefined) engagement.likes = likes;
+  if (reposts !== undefined) engagement.reposts = reposts;
+  if (replies !== undefined) engagement.replies = replies;
+  if (views !== undefined) engagement.views = views;
+  return Object.keys(engagement).length > 0 ? engagement : undefined;
+}
+
 function parseItem(value: unknown, field: string): ReportItem {
   if (!isRecord(value)) {
     throw new ReportValidationError(`${field} 必须是对象`);
@@ -61,6 +133,20 @@ function parseItem(value: unknown, field: string): ReportItem {
   if (value.timestamp !== undefined && value.timestamp !== null && value.timestamp !== "") {
     item.timestamp = requireString(value.timestamp, `${field}.timestamp`);
   }
+  const sourceAccount = optionalText(value.source_account, `${field}.source_account`);
+  const sourceName = optionalText(value.source_name, `${field}.source_name`);
+  const excerpt = optionalText(value.excerpt, `${field}.excerpt`);
+  const verification = optionalText(value.verification, `${field}.verification`);
+  const developerNote = optionalText(value.developer_note, `${field}.developer_note`);
+  const image = parseImage(value.image, `${field}.image`);
+  const engagement = parseEngagement(value.engagement, `${field}.engagement`);
+  if (sourceAccount) item.source_account = sourceAccount;
+  if (sourceName) item.source_name = sourceName;
+  if (excerpt) item.excerpt = excerpt;
+  if (verification) item.verification = verification;
+  if (developerNote) item.developer_note = developerNote;
+  if (image) item.image = image;
+  if (engagement) item.engagement = engagement;
   return item;
 }
 
