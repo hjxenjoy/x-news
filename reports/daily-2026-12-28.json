@@ -1,0 +1,59 @@
+{
+  "slug": "daily-2026-12-28",
+  "kind": "daily",
+  "title": "【示例】AI 资讯日报 · 2026-12-28",
+  "period_start": "2026-12-28",
+  "period_end": "2026-12-28",
+  "published_at": "2026-12-28T21:00:00+08:00",
+  "is_sample": true,
+  "sections": {
+    "new_models": [
+      {
+        "title": "【示例】演示模型 Lark-7B 开放权重说明",
+        "summary": "这是最新示例日报中的虚构模型条目，用来检查首页「最新日报」卡片和正文排版。内容不是真实采集结果。",
+        "source_url": "https://x.com/example/status/2001",
+        "timestamp": "2026-12-28T08:45:00+08:00"
+      },
+      {
+        "title": "【示例】演示多模态模型看图问答更新",
+        "summary": "第二条示例模型新闻，用来确认同一栏目可以列出多条记录，并分别显示来源与北京时间。",
+        "source_url": "https://x.com/example/status/2002",
+        "timestamp": "2026-12-28T13:15:00+08:00"
+      }
+    ],
+    "new_harnesses": [
+      {
+        "title": "【示例】虚构运行框架 Pine Agent 增加会话导出",
+        "summary": "示例 Harness 条目。真实站点后续会收录 Codex CLI、Claude Code、DeepSeek Harness、Pi、oh-my-pi、OpenCode 等框架的动态；本条仅供版式检查。",
+        "source_url": "https://x.com/example/status/2003",
+        "timestamp": "2026-12-28T10:30:00+08:00"
+      }
+    ],
+    "new_tools": [
+      {
+        "title": "【示例】演示评测面板增加日报导出",
+        "summary": "示例工具条目，用来检查摘要换行、来源链接和时间戳在窄屏上的显示。",
+        "source_url": "https://x.com/example/status/2004",
+        "timestamp": "2026-12-28T16:05:00+08:00"
+      }
+    ],
+    "other_news": [
+      {
+        "title": "【示例】虚构行业备忘：公开报告应保留历史版本",
+        "summary": "示例热点条目。它强调本站会保留每一份日报、周报和月报，而不是用新报告覆盖旧报告。",
+        "source_url": "https://x.com/example/status/2005",
+        "timestamp": "2026-12-28T19:25:00+08:00"
+      }
+    ]
+  },
+  "closing": {
+    "summary": "这是 2026-12-28 的示例日报。它与 2026-12-27 的示例日报同时存在，用来确认新报告发布后旧报告仍可访问。",
+    "facts": [
+      "本页标记为示例，四个栏目均有虚构条目。",
+      "同类型的上一份示例日报仍保留独立网址 /r/daily-2026-12-27。"
+    ],
+    "opinions": [
+      "示例观点：把事实和观点分开书写，读者可以先核对来源，再阅读编辑判断。"
+    ]
+  }
+}

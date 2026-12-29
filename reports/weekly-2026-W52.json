@@ -1,0 +1,53 @@
+{
+  "slug": "weekly-2026-W52",
+  "kind": "weekly",
+  "title": "【示例】AI 资讯周报 · 2026 年第 52 周",
+  "period_start": "2026-12-21",
+  "period_end": "2026-12-27",
+  "published_at": "2026-12-28T09:00:00+08:00",
+  "is_sample": true,
+  "sections": {
+    "new_models": [
+      {
+        "title": "【示例】本周虚构模型动态汇总",
+        "summary": "示例周报条目，概括一周内并不存在的模型发布，用来检查周报标题、周期和栏目结构。",
+        "source_url": "https://x.com/example/status/3001",
+        "timestamp": "2026-12-26T20:00:00+08:00"
+      }
+    ],
+    "new_harnesses": [
+      {
+        "title": "【示例】本周虚构 Harness 更新汇总",
+        "summary": "示例周报条目，用来展示编程智能体运行框架栏目在周报中的写法。内容为版式演示。",
+        "source_url": "https://x.com/example/status/3002",
+        "timestamp": "2026-12-25T18:30:00+08:00"
+      }
+    ],
+    "new_tools": [
+      {
+        "title": "【示例】本周虚构工具软件汇总",
+        "summary": "示例周报条目，用来检查「新工具软件」在周报中的标题、摘要和来源链接。",
+        "source_url": "https://x.com/example/status/3003",
+        "timestamp": "2026-12-24T14:10:00+08:00"
+      }
+    ],
+    "other_news": [
+      {
+        "title": "【示例】本周虚构社区热点汇总",
+        "summary": "示例周报条目，用来检查「其他热点新闻」栏目。请勿把本页当作真实一周新闻。",
+        "source_url": "https://x.com/example/status/3004",
+        "timestamp": "2026-12-27T21:40:00+08:00"
+      }
+    ]
+  },
+  "closing": {
+    "summary": "这是 2026 年第 52 周的示例周报，覆盖北京时间 2026-12-21 至 2026-12-27。全部条目均为虚构示例。",
+    "facts": [
+      "本页是示例周报，slug 为 weekly-2026-W52。",
+      "周报与日报分开归档，互不覆盖。"
+    ],
+    "opinions": [
+      "示例观点：周报适合归纳重复出现的主题，但仍应保留可点击的原始来源。"
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "slug": "daily-2026-12-27",
+  "kind": "daily",
+  "title": "【示例】AI 资讯日报 · 2026-12-27",
+  "period_start": "2026-12-27",
+  "period_end": "2026-12-27",
+  "published_at": "2026-12-27T21:00:00+08:00",
+  "is_sample": true,
+  "sections": {
+    "new_models": [
+      {
+        "title": "【示例】演示模型 Northstar-Mini 发布说明",
+        "summary": "这是用于检查日报版式的示例条目，并非真实采集新闻。示例文本描述一个虚构的小型对话模型发布，便于确认标题、摘要、来源链接和时间戳的排版。",
+        "source_url": "https://x.com/example/status/1001",
+        "timestamp": "2026-12-27T09:20:00+08:00"
+      }
+    ],
+    "new_harnesses": [
+      {
+        "title": "【示例】虚构编程智能体运行框架 Harbor CLI 0.1",
+        "summary": "示例条目，用来展示「新 Harness」栏目。内容为虚构说明，不代表 Codex CLI、Claude Code 或其他真实产品的当日动态。",
+        "source_url": "https://x.com/example/status/1002",
+        "timestamp": "2026-12-27T11:05:00+08:00"
+      }
+    ],
+    "new_tools": [
+      {
+        "title": "【示例】演示用提示词对照工具发布",
+        "summary": "示例条目，用来检查「新工具软件」栏目在手机和桌面上的阅读效果。请勿将其当作真实产品发布。",
+        "source_url": "https://x.com/example/status/1003",
+        "timestamp": "2026-12-27T15:40:00+08:00"
+      }
+    ],
+    "other_news": [
+      {
+        "title": "【示例】虚构社区讨论：如何标注报告中的事实与观点",
+        "summary": "示例条目，用来检查「其他热点新闻」栏目。该讨论为版式演示而编写。",
+        "source_url": "https://x.com/example/status/1004",
+        "timestamp": "2026-12-27T18:10:00+08:00"
+      }
+    ]
+  },
+  "closing": {
+    "summary": "这是 2026-12-27 的示例日报，用来确认旧报告在新报告发布后仍可通过固定网址打开。文中模型、工具和讨论均为虚构。",
+    "facts": [
+      "本页是示例日报，发布日期为北京时间 2026-12-27。",
+      "四个栏目各有一条示例条目，并带有示例来源链接与北京时间时间戳。"
+    ],
+    "opinions": [
+      "示例观点：日报适合先列出可核对的条目，再单独写综述，避免把判断写成新闻本身。"
+    ]
+  }
+}

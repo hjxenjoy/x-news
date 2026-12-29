@@ -1,0 +1,53 @@
+{
+  "slug": "monthly-2026-12",
+  "kind": "monthly",
+  "title": "【示例】AI 资讯月报 · 2026 年 12 月",
+  "period_start": "2026-12-01",
+  "period_end": "2026-12-31",
+  "published_at": "2026-12-29T10:00:00+08:00",
+  "is_sample": true,
+  "sections": {
+    "new_models": [
+      {
+        "title": "【示例】本月虚构模型进展回顾",
+        "summary": "示例月报条目，用来检查月报页面的长文阅读、栏目顺序和文末综述。内容不是真实月度采集。",
+        "source_url": "https://x.com/example/status/4001",
+        "timestamp": "2026-12-20T12:00:00+08:00"
+      }
+    ],
+    "new_harnesses": [
+      {
+        "title": "【示例】本月虚构 Harness 生态回顾",
+        "summary": "示例月报条目。真实月报后续可回顾 Codex CLI、Claude Code、DeepSeek Harness、Pi、oh-my-pi、OpenCode 等框架；本条仅供排版检查。",
+        "source_url": "https://x.com/example/status/4002",
+        "timestamp": "2026-12-22T17:45:00+08:00"
+      }
+    ],
+    "new_tools": [
+      {
+        "title": "【示例】本月虚构工具软件回顾",
+        "summary": "示例月报条目，用来确认工具类新闻在月报中的展示方式。",
+        "source_url": "https://x.com/example/status/4003",
+        "timestamp": "2026-12-18T09:30:00+08:00"
+      }
+    ],
+    "other_news": [
+      {
+        "title": "【示例】本月虚构行业热点回顾",
+        "summary": "示例月报条目，用来检查其他热点新闻在月报中的位置和样式。",
+        "source_url": "https://x.com/example/status/4004",
+        "timestamp": "2026-12-28T22:15:00+08:00"
+      }
+    ]
+  },
+  "closing": {
+    "summary": "这是 2026 年 12 月的示例月报。它与示例日报、示例周报一起，用来确认三种报告都能独立打开和归档。",
+    "facts": [
+      "本页是示例月报，slug 为 monthly-2026-12。",
+      "文末综述把事实和观点分成两组列出。"
+    ],
+    "opinions": [
+      "示例观点：月报应帮助读者看到趋势，但趋势判断需要标明是观点，并与可核对事实分开。"
+    ]
+  }
+}

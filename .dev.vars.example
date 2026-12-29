@@ -1,0 +1,2 @@
+# Copy to .dev.vars for local development. Do not commit real secrets.
+REPORT_WRITE_SECRET="replace-with-a-long-random-secret"
