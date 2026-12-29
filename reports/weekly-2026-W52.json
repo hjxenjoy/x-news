@@ -1,0 +1,169 @@
+{
+  "slug": "weekly-2026-W52",
+  "kind": "weekly",
+  "title": "X 资讯周报 · 2026 年第 52 周（2026-12-21 至 12-27）",
+  "period_start": "2026-12-21",
+  "period_end": "2026-12-27",
+  "published_at": "2026-12-29T10:53:00+08:00",
+  "is_sample": false,
+  "sections": {
+    "new_models": [
+      {
+        "title": "Anthropic 发布 Claude Opus 5.6 和 Claude Sonnet 5.6",
+        "summary": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6，称两者在编程、分析和设计上比上一代更强。官方更新日志标注 12 月 21 日（美国时间）正式可用；API 价格与 5.5 相同；Sonnet 5.6 思考始终开启；结构化输出不再保证符合 schema。两者可用于 Claude Code，并已在 GitHub Copilot 正式可用。 核对：已对照 Claude 官方更新日志。",
+        "source_url": "https://x.com/claudeai/status/2135097185549070631",
+        "timestamp": "2026-12-22 03:36 北京时间"
+      },
+      {
+        "title": "OpenAI 推出 Voyager 计划，首个模型 GPT-Ada 仅向合作伙伴开放",
+        "summary": "OpenAI 推出 Voyager 计划，首个模型 GPT-Ada 在早期测试中用于芯片设计、内核优化、软件工程、游戏开发等领域。未公布公开价格和全面开放日期。 核对：GitHub 称 GPT-Ada 在 Copilot 中向少量客户私有预览。",
+        "source_url": "https://x.com/OpenAI/status/2135014448427565210",
+        "timestamp": "2026-12-21 22:08 北京时间"
+      },
+      {
+        "title": "OpenAI 发布 GPT-6.2 Cyber",
+        "summary": "OpenAI 称 GPT-6.2 Cyber 是自家最擅长发现漏洞、编写补丁并对修复做红队测试的模型，同时扩大 Daybreak Blue 测试范围。 核对：定向开放的安全模型。",
+        "source_url": "https://x.com/OpenAI/status/2135114759423078503",
+        "timestamp": "2026-12-22 04:46 北京时间"
+      },
+      {
+        "title": "月之暗面发布 Kimi K3.2 Flash",
+        "summary": "Kimi 首个 Flash 模型，主打速度和成本，100 万 token 上下文，原生支持图片和视频输入，在 Kimi Work、Kimi Code、Kimi.ai 和 Kimi App 上线。官方博客：API 定价每百万输入 0.30 美元、输出 1.20 美元；API 和权重将在接下来几周开放；难题上仍不如 K3.1 Pro。 核对：已对照 Kimi 官方技术博客。",
+        "source_url": "https://x.com/Kimi_Moonshot/status/2135195945151471724",
+        "timestamp": "2026-12-22 10:09 北京时间"
+      },
+      {
+        "title": "Mistral 发布 Voxtral 3.1 语音模型",
+        "summary": "Mistral 发布 Voxtral 3.1 多语言转写和语音模型，面向需要把录音保留在欧洲、美国或自有服务器上的团队。 核对：Mistral 官方帖子，未进一步核对发布页。",
+        "source_url": "https://x.com/MistralAI/status/2135110060615356871",
+        "timestamp": "2026-12-22 04:28 北京时间"
+      },
+      {
+        "title": "智谱 GLM-5.4 开放权重",
+        "summary": "GLM-5.4 是智谱首个基于 Loop Transformer 架构的旗舰模型，支持 SGLang、vLLM、TokenSpeed 和 Transformers 部署。 核对：已对照 Hugging Face 模型页，最后更新时间与帖子吻合。",
+        "source_url": "https://x.com/Zai_org/status/2135764857261838341",
+        "timestamp": "2026-12-23 23:49 北京时间"
+      },
+      {
+        "title": "腾讯发布开源模型 Hy4.1 flash",
+        "summary": "Hy4.1 flash 相比 Hy4 flash 更擅长文档、表格、幻灯片和前端生成，OSWorld 2.1 任务成功率 74.9%。权重已开放，vLLM 和 SGLang 首日支持。 核对：Hugging Face 模型存在，许可证为 tencent-hy-license。基准为腾讯自报。",
+        "source_url": "https://x.com/TencentHunyuan/status/2135963306020180200",
+        "timestamp": "2026-12-24 12:58 北京时间"
+      },
+      {
+        "title": "蚂蚁百灵开源 Ling-3.3-flash",
+        "summary": "原生多模态 MoE 模型，总参数 560B，每 token 激活 25B，上下文 100 万 token，API 即将推出。 核对：Hugging Face 模型存在，MIT 许可。",
+        "source_url": "https://x.com/AntLingAGI/status/2136548667024883920",
+        "timestamp": "2026-12-26 03:44 北京时间"
+      }
+    ],
+    "new_harnesses": [
+      {
+        "title": "Pi 团队发布 Pi Roam 公开测试版",
+        "summary": "Pi Roam 是 Pi 的桌面应用，带生成式界面，在本机安装服务后可从任何浏览器访问，可按角色邀请他人加入，全部由插件构成，完全开源，与 Pi CLI 相互独立。12-26 Pi 作者发布了电脑操作插件。 核对：第三方称其为公开 alpha 且测试版尚无沙箱，需自行确认。",
+        "source_url": "https://x.com/pidotdev/status/2135086931742728508",
+        "timestamp": "2026-12-22 02:56 北京时间"
+      },
+      {
+        "title": "Mistral 为 Vibe 发布改进后的 Harness",
+        "summary": "Mistral 称在 Artificial Analysis Coding Agent Index 上，Nano 从 31 升到 42，Flash 从 43 升到 47。 核对：成绩为 Mistral 自报。",
+        "source_url": "https://x.com/MistralAI/status/2136113685974421903",
+        "timestamp": "2026-12-24 22:56 北京时间"
+      },
+      {
+        "title": "Codex CLI 0.180.0",
+        "summary": "codex exec 和 codex review 支持 --effort；符合条件的 workspace-write 会话默认自动审批审查；可跟踪长时间运行的 MCP 任务；修复 Linux 沙箱权限问题等。 核对：来源为 GitHub 发布页，未找到对应官方 X 帖子。",
+        "source_url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+        "timestamp": "2026-12-23 09:47 北京时间"
+      },
+      {
+        "title": "OpenCode 2.6.7",
+        "summary": "更多 Responses API 模型可用 Persistent 模式；会话可导出为 Markdown 或 JSON；文件面板可预览本地 HTML；新增屏幕阅读器模式。 核对：来源为 GitHub 发布页，未找到对应官方 X 帖子。",
+        "source_url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.7",
+        "timestamp": "2026-12-22 18:06 北京时间"
+      },
+      {
+        "title": "Pi 1.11.0 和 1.12.0",
+        "summary": "1.11.0 新增 Claude Opus 5.6、Sonnet 5.6 和 Gemini Helium，可声明决策模型和图像模型，长会话渲染更快。1.12.0 主要是修复，包括 semver 的中等风险 ReDoS。 核对：来源为 GitHub 发布页，未找到对应官方 X 帖子。",
+        "source_url": "https://github.com/earendil-works/pi/releases/tag/v1.11.0",
+        "timestamp": "2026-12-22 06:24 北京时间（1.11.0）；2026-12-26 02:51 北京时间（1.12.0）"
+      },
+      {
+        "title": "DeepSeek Harness 0.4.0-rc.1（候选版本）",
+        "summary": "新增会话全文搜索、辅助模型配置、多本地目录工作区；MCP 导入新增 Kimi Code、ZCode 和 Antigravity 来源；改进电脑操作和界面流畅度。 核对：预发布版本。来源为 GitHub 发布页，未找到对应官方 X 帖子。",
+        "source_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1",
+        "timestamp": "2026-12-27 00:14 北京时间"
+      }
+    ],
+    "new_tools": [
+      {
+        "title": "Claude 支持保存网站登录信息（测试版）",
+        "summary": "Claude 可以保存网站登录信息并在任务需要时登录，默认每次登录需批准。在美国 Pro、Max、Ultra 套餐以测试版推出，支持 Mac 和 iOS。 核对：Anthropic 官方帖子。",
+        "source_url": "https://x.com/claudeai/status/2135407515081064800",
+        "timestamp": "2026-12-23 00:10 北京时间"
+      },
+      {
+        "title": "Claude 3D Builds 测试版",
+        "summary": "描述一个物体，在模拟中试用，然后打印或自己制作。 核对：Anthropic 官方帖子。",
+        "source_url": "https://x.com/claudeai/status/2135497794446372898",
+        "timestamp": "2026-12-23 06:08 北京时间"
+      },
+      {
+        "title": "OpenAI Agents API 测试版加入三个预置智能体",
+        "summary": "提供可定制的预置智能体，分别用于 CI 故障诊断、代码审查和安全审查。 核对：OpenAI 官方帖子。",
+        "source_url": "https://x.com/OpenAIDevs/status/2135824420178682339",
+        "timestamp": "2026-12-24 03:46 北京时间"
+      },
+      {
+        "title": "ChatGPT 和 Codex 增强声音生成",
+        "summary": "可生成并叠加音效、环境声、器乐和语音，输出高保真立体声。 核对：OpenAI 官方帖子。",
+        "source_url": "https://x.com/OpenAIDevs/status/2135893530501685493",
+        "timestamp": "2026-12-24 08:21 北京时间"
+      }
+    ],
+    "other_news": [
+      {
+        "title": "Sam Altman 提议设立联邦 AI 监管机构",
+        "summary": "Altman 称模型在一些重要方面已比人更聪明，提议设立联邦机构，保护人们免受严重伤害并确保广泛获得 AI 及其好处。 核对：本人帖子。",
+        "source_url": "https://x.com/sama/status/2135841878721589325",
+        "timestamp": "2026-12-24 04:56 北京时间"
+      },
+      {
+        "title": "Anthropic 试点限制 AI 自我改进的速度",
+        "summary": "14 天内，一个新的内部前沿模型可用于安全和其他工作，但不能用于构建更强的模型。Anthropic 公开了试点经验。 核对：Anthropic 官方帖子。",
+        "source_url": "https://x.com/AnthropicAI/status/2135163825662177436",
+        "timestamp": "2026-12-22 08:01 北京时间"
+      },
+      {
+        "title": "Mistral 成立科研团队 Mistral Discovery",
+        "summary": "Mistral 宣布成立科研团队，目标是以开放方式构建加速科学研究的 AI。 核对：Mistral 官方帖子。",
+        "source_url": "https://x.com/MistralAI/status/2135411818650534072",
+        "timestamp": "2026-12-23 00:27 北京时间"
+      },
+      {
+        "title": "OpenAI 在假期期间多次重置 Codex 用量限制",
+        "summary": "Tibo 表示一次重置已完成，第二天还会再重置一次，在太平洋时间下午 4 点前生效，即北京时间次日早上 8 点前。 核对：本人帖子。",
+        "source_url": "https://x.com/thsottiaux/status/2136995950824673692",
+        "timestamp": "2026-12-27 09:21 北京时间"
+      }
+    ]
+  },
+  "closing": {
+    "summary": "本周新模型密集，Claude 5.6、GPT-Ada、Kimi K3.2 Flash、GLM-5.4、Hy4.1 flash、Ling-3.3-flash 相继发布；Harness 方面最值得注意的是 Pi Roam 测试版和 DeepSeek Harness 0.4.0 候选版本。",
+    "facts": [
+      "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6；OpenAI 发布仅向合作伙伴开放的 GPT-Ada 和定向开放的 GPT-6.2 Cyber。",
+      "月之暗面发布 Kimi K3.2 Flash；智谱开放 GLM-5.4 权重；腾讯和蚂蚁百灵分别开源 Hy4.1 flash 和 Ling-3.3-flash。",
+      "Pi 团队发布 Pi Roam 公开测试版；Mistral 改进 Vibe Harness；Codex CLI 0.180.0、OpenCode 2.6.7、Pi 1.11.0 和 1.12.0、DeepSeek Harness 0.4.0-rc.1 发布。",
+      "Kimi K3.2 Flash 发布时尚未开放 API 和权重。",
+      "GPT-Ada 目前只对 Voyager 合作伙伴和 Copilot 少量预览客户开放。"
+    ],
+    "opinions": [
+      "Claude 5.6 价格不变且已进入 Copilot 和 Pi，切换成本低，但需测试 Sonnet 5.6 思考始终开启和结构化输出的变化。",
+      "Kimi K3.2 Flash 适合等 API 开放后，用高频任务与 K3.1 Pro 对比成本。",
+      "DeepSeek Harness 0.4.0-rc.1 是候选版本，建议等正式版或先在非关键项目上试。",
+      "Pi Roam 思路新颖，但第三方称测试版没有沙箱，邀请他人或连接多台机器时要谨慎。",
+      "GPT-Ada 和 GPT-6.2 Cyber 普通开发者拿不到，现阶段不影响选型。",
+      "Hy4.1 flash 使用腾讯自己的许可证，商用前需确认条款。"
+    ]
+  }
+}

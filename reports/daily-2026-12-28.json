@@ -1,0 +1,70 @@
+{
+  "slug": "daily-2026-12-28",
+  "kind": "daily",
+  "title": "X 资讯日报 · 2026-12-28",
+  "period_start": "2026-12-28",
+  "period_end": "2026-12-28",
+  "published_at": "2026-12-29T10:53:00+08:00",
+  "is_sample": false,
+  "sections": {
+    "new_models": [],
+    "new_harnesses": [],
+    "new_tools": [
+      {
+        "title": "Google AI Studio 将支持从各类编程智能体免费部署应用（早期测试中）",
+        "summary": "Google AI Studio 团队的 Logan Kilpatrick 预告，之后可以从 Antigravity、Codex、Claude Code、OpenCode 等编程智能体把应用部署到 Google AI Studio，且完全免费。目前处于早期访问测试阶段，没有上线日期、额度和限制。 核对：Google 员工本人的预告，不是正式发布。",
+        "source_url": "https://x.com/OfficialLoganK/status/2137237622418530322",
+        "timestamp": "2026-12-28 01:22 北京时间"
+      },
+      {
+        "title": "Unsloth 发布 Dynamic v3.5 量化算法和 Qwen4-35B-A3B GGUF",
+        "summary": "Unsloth 发布动态量化算法 Unsloth Dynamic v3.5，首批用于 Qwen4-35B-A3B 的 GGUF。Unsloth 称这些量化版本在 Terminal Bench 4.1、DeepSWE 等基准上表现最好，思考长度最接近完整模型，可在 16GB 内存上运行。 核对：已对照 Unsloth 文档和 Hugging Face 模型页（Apache 2.0）。基准成绩为 Unsloth 自测。",
+        "source_url": "https://x.com/UnslothAI/status/2137572385423606208",
+        "timestamp": "2026-12-28 23:32 北京时间"
+      },
+      {
+        "title": "Tablextract：39 KB 的开源表格抽取模型",
+        "summary": "作者发布 39 KB 的小模型 Tablextract，把格式混乱的 HTML 和 PDF 表格转成 JSON，支持合并单元格、多层表头和残缺表格，可离线或在浏览器中运行，MIT 许可。 核对：「超过 Claude」等对比来自作者自己的基准，未找到独立评测。",
+        "source_url": "https://x.com/aadithyanr_/status/2137224409836560438",
+        "timestamp": "2026-12-28 00:29 北京时间"
+      }
+    ],
+    "other_news": [
+      {
+        "title": "Google DeepMind 为 Gemini 加入专门的密码分析防护",
+        "summary": "Google DeepMind 开始在最新的 Gemini 模型（目前是 Carbon 和 Neon）上部署防护，阻止用 Gemini 破解广泛使用的加密方案。防御性安全工作、后量子迁移和密码学教学仍可使用。 核对：已对照 DeepMind 官方博客（2026-12-27）。未找到 DeepMind 官方 X 帖子，引用媒体报道帖。",
+        "source_url": "https://x.com/9to5Google/status/2137256131961540997",
+        "timestamp": "2026-12-28 02:35 北京时间"
+      },
+      {
+        "title": "Mistral 确认 Vibe 云沙箱曾被入侵",
+        "summary": "据转述，不明第三方访问了 2026 年 11 月 3 日和 4 日创建的少量 Vibe 沙箱，GitHub 源代码、上传文件、会话记录以及存放的 API 密钥、令牌或密码可能暴露。客户通知于 12 月 24 日发出。 核对：第三方转述，未找到 Mistral 官方 X 说明或公开安全公告。",
+        "source_url": "https://x.com/Killa_RunaX/status/2137306050839601472",
+        "timestamp": "2026-12-28 05:54 北京时间"
+      },
+      {
+        "title": "Cloudflare 推出 Autonomous WAF，识别 AI 智能体的探测行为",
+        "summary": "Cloudflare 介绍 Autonomous WAF：观察站点几分钟内的流量变化，识别 AI 智能体探测带来的攻击活动和异常。 核对：Cloudflare 官方帖子。",
+        "source_url": "https://x.com/Cloudflare/status/2137485346610844143",
+        "timestamp": "2026-12-28 17:46 北京时间"
+      }
+    ]
+  },
+  "closing": {
+    "summary": "12 月 28 日假期期间没有新模型或主流 Harness 正式版本。最受关注的开发者消息是 Google AI Studio 将支持从各类编程智能体免费部署应用的预告，目前仍在早期测试。",
+    "facts": [
+      "主要实验室当天没有发布新模型，Claude Code、Codex CLI、OpenCode、Pi 和 DeepSeek Harness 当天没有正式新版本。",
+      "Google AI Studio 免费部署预告约 1.07 万赞，但只是早期测试。",
+      "Unsloth 为 Qwen4-35B-A3B 发布了 Dynamic v3.5 量化版本。",
+      "Google DeepMind 开始限制 Gemini 协助破解广泛使用的加密。",
+      "Mistral Vibe 云沙箱安全事件在当天被较多讨论。"
+    ],
+    "opinions": [
+      "Google AI Studio 免费部署如果正式开放，会给小项目多一个零成本托管选择，但上线时间和限制未公布，暂不必调整现有 Cloudflare 或 Vercel 部署。",
+      "本地运行 Qwen4-35B-A3B 的话，可以对比 Unsloth Dynamic v3.5 量化，并用自己的任务验证。",
+      "Tablextract 的对比是作者自测，有批量抽表需求时再试。",
+      "Mistral 事件提醒检查云端或自托管智能体环境里保存的凭据。",
+      "密码分析限制针对破解加密的请求，对日常开发影响应该很小。"
+    ]
+  }
+}

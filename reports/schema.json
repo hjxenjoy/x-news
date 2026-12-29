@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://x-news.silly-house.com/reports/schema.json",
+  "title": "AI news report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slug",
+    "kind",
+    "title",
+    "period_start",
+    "period_end",
+    "published_at",
+    "is_sample",
+    "sections",
+    "closing"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^(daily-[0-9]{4}-[0-9]{2}-[0-9]{2}|weekly-[0-9]{4}-W[0-9]{2}|monthly-[0-9]{4}-[0-9]{2})$"
+    },
+    "kind": { "enum": ["daily", "weekly", "monthly"] },
+    "title": { "type": "string", "minLength": 1 },
+    "period_start": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "period_end": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "published_at": {
+      "type": "string",
+      "description": "Beijing time timestamp, preferably ISO-8601 with +08:00"
+    },
+    "is_sample": { "type": "boolean" },
+    "sections": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["new_models", "new_harnesses", "new_tools", "other_news"],
+      "properties": {
+        "new_models": { "$ref": "#/$defs/items" },
+        "new_harnesses": { "$ref": "#/$defs/items" },
+        "new_tools": { "$ref": "#/$defs/items" },
+        "other_news": { "$ref": "#/$defs/items" }
+      }
+    },
+    "closing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "facts", "opinions"],
+      "properties": {
+        "summary": { "type": "string", "minLength": 1 },
+        "facts": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "opinions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "summary"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string", "minLength": 1 },
+          "source_url": { "type": "string" },
+          "timestamp": {
+            "type": "string",
+            "description": "Beijing time timestamp for the item"
+          }
+        }
+      }
+    }
+  }
+}

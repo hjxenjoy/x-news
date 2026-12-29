@@ -1,0 +1,21 @@
+{
+  "name": "ai-news-reports",
+  "private": true,
+  "type": "module",
+  "description": "Public site for Simplified Chinese AI news daily, weekly, and monthly reports",
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "wrangler deploy --dry-run --outdir=dist",
+    "typecheck": "wrangler types && tsc --noEmit",
+    "types": "wrangler types",
+    "validate": "node scripts/validate-reports.mjs",
+    "db:migrate:local": "wrangler d1 migrations apply ai-news-reports --local --force",
+    "db:seed:local": "node scripts/import-reports.mjs --local",
+    "db:setup:local": "npm run db:migrate:local && npm run db:seed:local",
+    "test": "npm run validate && npm run typecheck && npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "wrangler": "^4.54.0"
+  }
+}

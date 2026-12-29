@@ -1,0 +1,46 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ai-news-reports",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-29",
+  "workers_dev": true,
+  "preview_urls": true,
+  // Public hostname: x-news.silly-house.com
+  // Do not attach this Custom Domain from automation in this repository change.
+  // The owner attaches it later; Cloudflare then creates the DNS record.
+  // "routes": [
+  //   { "pattern": "x-news.silly-house.com", "custom_domain": true }
+  // ],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.01
+    }
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ai-news-reports",
+      // Replace this placeholder after `npx wrangler d1 create ai-news-reports`.
+      // Local `wrangler dev` works with the placeholder; remote deploy needs the real ID.
+      "database_id": "00000000-0000-4000-8000-000000000001",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "SITE_ORIGIN": "https://x-news.silly-house.com"
+  },
+  "secrets": {
+    "required": ["REPORT_WRITE_SECRET"]
+  }
+}
