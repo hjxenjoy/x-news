@@ -1,22 +1,31 @@
 import type {
+  CatalogEvaluation,
+  CatalogItem,
+  CatalogKind,
   Report,
   ReportEngagement,
   ReportImage,
   ReportItem,
   ReportKind,
   ReportSections,
+  WorthTrying,
 } from "./types";
+import { NEWS_SECTION_KEYS } from "./types";
 
 const KINDS = new Set<ReportKind>(["daily", "weekly", "monthly"]);
+const CATALOG_KINDS = new Set<CatalogKind>([
+  "agent_skill",
+  "usage",
+  "principle",
+  "technique",
+  "article",
+  "tutorial",
+]);
+const WORTH_TRYING = new Set<WorthTrying>(["yes", "conditional", "no"]);
 const SLUG_RE =
   /^(daily-[0-9]{4}-[0-9]{2}-[0-9]{2}|weekly-[0-9]{4}-W[0-9]{2}|monthly-[0-9]{4}-[0-9]{2})$/;
+const CATALOG_ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_RE = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
-const SECTION_KEYS: Array<keyof ReportSections> = [
-  "new_models",
-  "new_harnesses",
-  "new_tools",
-  "other_news",
-];
 
 export class ReportValidationError extends Error {
   constructor(message: string) {
@@ -164,6 +173,139 @@ function parseStringList(value: unknown, field: string): string[] {
   return value.map((item, index) => requireString(item, `${field}[${index}]`));
 }
 
+function requireXUrl(value: unknown, field: string): string {
+  const url = optionalUrl(value, field);
+  if (!url) {
+    throw new ReportValidationError(`${field} 必须是非空字符串`);
+  }
+  const host = new URL(url).hostname.replace(/^www\./, "");
+  if (host !== "x.com" && host !== "twitter.com") {
+    throw new ReportValidationError(`${field} 必须是 X 原帖链接`);
+  }
+  return url;
+}
+
+function parseEvaluation(value: unknown, field: string): CatalogEvaluation {
+  if (!isRecord(value)) {
+    throw new ReportValidationError(`${field} 必须是对象`);
+  }
+  const facts = parseStringList(value.facts, `${field}.facts`);
+  if (facts.length === 0) {
+    throw new ReportValidationError(`${field}.facts 至少需要一条事实`);
+  }
+  const worthTrying = requireString(value.worth_trying, `${field}.worth_trying`);
+  if (!WORTH_TRYING.has(worthTrying as WorthTrying)) {
+    throw new ReportValidationError(`${field}.worth_trying 必须是 yes、conditional 或 no`);
+  }
+  return {
+    facts,
+    opinion: requireString(value.opinion, `${field}.opinion`),
+    worth_trying: worthTrying as WorthTrying,
+    audience: requireString(value.audience, `${field}.audience`),
+    limits: requireString(value.limits, `${field}.limits`),
+  };
+}
+
+function parseReportSlugs(value: unknown, field: string): string[] | undefined {
+  if (value === undefined || value === null || value === "") {
+    return undefined;
+  }
+  if (!Array.isArray(value)) {
+    throw new ReportValidationError(`${field} 必须是数组`);
+  }
+  const slugs = value.map((item, index) => {
+    const slug = requireString(item, `${field}[${index}]`);
+    if (!SLUG_RE.test(slug)) {
+      throw new ReportValidationError(`${field}[${index}] 不是合法报告 slug`);
+    }
+    return slug;
+  });
+  return slugs.length > 0 ? slugs : undefined;
+}
+
+export function parseCatalogItem(input: unknown, field = "catalog"): CatalogItem {
+  if (!isRecord(input)) {
+    throw new ReportValidationError(`${field} 必须是 JSON 对象`);
+  }
+  const id = requireString(input.id, `${field}.id`);
+  if (!CATALOG_ID_RE.test(id)) {
+    throw new ReportValidationError(`${field}.id 只能使用小写字母、数字和连字符`);
+  }
+  const kindRaw = requireString(input.kind, `${field}.kind`);
+  if (!CATALOG_KINDS.has(kindRaw as CatalogKind)) {
+    throw new ReportValidationError(
+      `${field}.kind 必须是 agent_skill、usage、principle、technique、article 或 tutorial`,
+    );
+  }
+  if (typeof input.is_sample !== "boolean") {
+    throw new ReportValidationError(`${field}.is_sample 必须是布尔值`);
+  }
+
+  const item: CatalogItem = {
+    id,
+    kind: kindRaw as CatalogKind,
+    title: requireString(input.title, `${field}.title`),
+    summary: requireString(input.summary, `${field}.summary`),
+    source_url: requireXUrl(input.source_url, `${field}.source_url`),
+    timestamp: requireString(input.timestamp, `${field}.timestamp`),
+    source_account: requireString(input.source_account, `${field}.source_account`),
+    is_sample: input.is_sample,
+    collected_at: requireString(input.collected_at, `${field}.collected_at`),
+    evaluation: parseEvaluation(input.evaluation, `${field}.evaluation`),
+  };
+  const sourceName = optionalText(input.source_name, `${field}.source_name`);
+  const excerpt = optionalText(input.excerpt, `${field}.excerpt`);
+  const image = parseImage(input.image, `${field}.image`);
+  const engagement = parseEngagement(input.engagement, `${field}.engagement`);
+  const reportSlugs = parseReportSlugs(input.report_slugs, `${field}.report_slugs`);
+  if (sourceName) item.source_name = sourceName;
+  if (excerpt) item.excerpt = excerpt;
+  if (image) item.image = image;
+  if (engagement) item.engagement = engagement;
+  if (reportSlugs) item.report_slugs = reportSlugs;
+  return item;
+}
+
+function parseSkillIds(value: unknown, field: string): string[] {
+  if (value === undefined || value === null) {
+    return [];
+  }
+  if (!Array.isArray(value)) {
+    throw new ReportValidationError(`${field} 必须是数组`);
+  }
+  const ids: string[] = [];
+  const seen = new Set<string>();
+  value.forEach((entry, index) => {
+    const id =
+      typeof entry === "string"
+        ? requireString(entry, `${field}[${index}]`)
+        : isRecord(entry)
+          ? requireString(entry.id, `${field}[${index}].id`)
+          : "";
+    if (!id) {
+      throw new ReportValidationError(`${field}[${index}] 必须是目录条目 id，或带 id 的目录条目`);
+    }
+    if (!CATALOG_ID_RE.test(id)) {
+      throw new ReportValidationError(`${field}[${index}] 不是合法目录条目 id`);
+    }
+    if (seen.has(id)) {
+      throw new ReportValidationError(`${field} 中有重复的 id：${id}`);
+    }
+    seen.add(id);
+    ids.push(id);
+  });
+  return ids;
+}
+
+export function embeddedCatalogItems(value: unknown, field: string): CatalogItem[] {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+  return value.flatMap((entry, index) =>
+    isRecord(entry) ? [parseCatalogItem(entry, `${field}[${index}]`)] : [],
+  );
+}
+
 function expectedSlugPrefix(kind: ReportKind): string {
   return `${kind}-`;
 }
@@ -201,10 +343,20 @@ export function parseReport(input: unknown): Report {
     throw new ReportValidationError("closing 必须是对象");
   }
 
-  const sections = {} as ReportSections;
-  for (const key of SECTION_KEYS) {
+  const sections = {
+    new_models: [],
+    new_harnesses: [],
+    new_tools: [],
+    other_news: [],
+    skills_tutorials: [],
+  } as ReportSections;
+  for (const key of NEWS_SECTION_KEYS) {
     sections[key] = parseItems(input.sections[key], `sections.${key}`);
   }
+  sections.skills_tutorials = parseSkillIds(
+    input.sections.skills_tutorials,
+    "sections.skills_tutorials",
+  );
 
   return {
     slug,

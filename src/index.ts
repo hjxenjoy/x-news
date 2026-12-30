@@ -1,6 +1,20 @@
-import { htmlResponse, renderArchive, renderHome, renderNotFound, renderReport } from "./html";
-import type { Report, ReportKind, ReportListItem } from "./types";
-import { parseReport, ReportValidationError } from "./validate";
+import {
+  catalogKindFromQuery,
+  htmlResponse,
+  renderArchive,
+  renderCatalog,
+  renderCatalogItem,
+  renderHome,
+  renderNotFound,
+  renderReport,
+} from "./html";
+import type { CatalogItem, CatalogKind, Report, ReportKind, ReportListItem } from "./types";
+import {
+  embeddedCatalogItems,
+  parseCatalogItem,
+  parseReport,
+  ReportValidationError,
+} from "./validate";
 
 const KINDS: ReportKind[] = ["daily", "weekly", "monthly"];
 
@@ -12,6 +26,19 @@ type ReportRow = {
   period_end: string;
   published_at: string;
   is_sample: number;
+  body_json: string;
+};
+
+type CatalogRow = {
+  id: string;
+  kind: CatalogKind;
+  title: string;
+  summary: string;
+  source_url: string;
+  timestamp: string;
+  source_account: string;
+  is_sample: number;
+  collected_at: string;
   body_json: string;
 };
 
@@ -32,6 +59,10 @@ function listItem(row: ReportRow): ReportListItem {
     published_at: row.published_at,
     is_sample: row.is_sample === 1,
   };
+}
+
+function parseCatalogRow(row: CatalogRow): CatalogItem {
+  return parseCatalogItem(JSON.parse(row.body_json) as unknown);
 }
 
 async function listReports(db: D1Database, kind?: ReportKind): Promise<ReportListItem[]> {
@@ -84,6 +115,49 @@ async function getReport(db: D1Database, slug: string): Promise<Report | null> {
   return parseReport(JSON.parse(row.body_json) as unknown);
 }
 
+async function listCatalog(db: D1Database, kind?: CatalogKind): Promise<CatalogItem[]> {
+  const query = kind
+    ? db
+        .prepare(
+          `SELECT id, kind, title, summary, source_url, timestamp, source_account, is_sample, collected_at, body_json
+           FROM catalog_items WHERE kind = ? ORDER BY collected_at DESC, id DESC`,
+        )
+        .bind(kind)
+    : db.prepare(
+        `SELECT id, kind, title, summary, source_url, timestamp, source_account, is_sample, collected_at, body_json
+         FROM catalog_items ORDER BY collected_at DESC, id DESC`,
+      );
+  const result = await query.all<CatalogRow>();
+  return (result.results ?? []).map(parseCatalogRow);
+}
+
+async function catalogCount(db: D1Database): Promise<number> {
+  const row = await db.prepare(`SELECT COUNT(*) AS count FROM catalog_items`).first<{ count: number }>();
+  return row?.count ?? 0;
+}
+
+async function getCatalogItem(db: D1Database, id: string): Promise<CatalogItem | null> {
+  const row = await db
+    .prepare(
+      `SELECT id, kind, title, summary, source_url, timestamp, source_account, is_sample, collected_at, body_json
+       FROM catalog_items WHERE id = ?`,
+    )
+    .bind(id)
+    .first<CatalogRow>();
+  return row ? parseCatalogRow(row) : null;
+}
+
+async function catalogMapForReport(db: D1Database, report: Report): Promise<Map<string, CatalogItem>> {
+  const map = new Map<string, CatalogItem>();
+  for (const id of report.sections.skills_tutorials) {
+    const item = await getCatalogItem(db, id);
+    if (item) {
+      map.set(id, item);
+    }
+  }
+  return map;
+}
+
 async function secretsMatch(provided: string, expected: string): Promise<boolean> {
   const encoder = new TextEncoder();
   const [providedHash, expectedHash] = await Promise.all([
@@ -111,6 +185,78 @@ async function authorizeWrite(request: Request, env: Env): Promise<Response | nu
     return json({ error: "未授权" }, 401);
   }
   return null;
+}
+
+async function upsertCatalogItem(
+  db: D1Database,
+  item: CatalogItem,
+  mode: "insert" | "replace" | "upsert",
+): Promise<"inserted" | "replaced"> {
+  const existing = await db
+    .prepare(`SELECT id, source_url FROM catalog_items WHERE id = ?`)
+    .bind(item.id)
+    .first<{ id: string; source_url: string }>();
+  const sameUrl = await db
+    .prepare(`SELECT id FROM catalog_items WHERE source_url = ?`)
+    .bind(item.source_url)
+    .first<{ id: string }>();
+
+  if (sameUrl && sameUrl.id !== item.id) {
+    throw new ReportValidationError("同一来源链接已经收入目录，不能再存一条。");
+  }
+  if (existing && mode === "insert") {
+    throw new ReportValidationError("该目录条目已存在。新条目必须使用新的 id；如需更正同一条，请使用替换。");
+  }
+  if (!existing && mode === "replace") {
+    throw new ReportValidationError("要替换的目录条目不存在");
+  }
+
+  const bodyJson = JSON.stringify(item);
+  if (existing) {
+    await db
+      .prepare(
+        `UPDATE catalog_items
+         SET kind = ?, title = ?, summary = ?, source_url = ?, timestamp = ?, source_account = ?,
+             is_sample = ?, collected_at = ?, body_json = ?,
+             updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+         WHERE id = ?`,
+      )
+      .bind(
+        item.kind,
+        item.title,
+        item.summary,
+        item.source_url,
+        item.timestamp,
+        item.source_account,
+        item.is_sample ? 1 : 0,
+        item.collected_at,
+        bodyJson,
+        item.id,
+      )
+      .run();
+    return "replaced";
+  }
+
+  await db
+    .prepare(
+      `INSERT INTO catalog_items (
+         id, kind, title, summary, source_url, timestamp, source_account, is_sample, collected_at, body_json
+       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    )
+    .bind(
+      item.id,
+      item.kind,
+      item.title,
+      item.summary,
+      item.source_url,
+      item.timestamp,
+      item.source_account,
+      item.is_sample ? 1 : 0,
+      item.collected_at,
+      bodyJson,
+    )
+    .run();
+  return "inserted";
 }
 
 async function upsertReport(
@@ -191,6 +337,18 @@ async function handleWrite(request: Request, env: Env, slugFromPath?: string): P
     if (slugFromPath && slugFromPath !== report.slug) {
       return json({ error: "路径中的 slug 与报告 slug 不一致" }, 400);
     }
+    if (payload && typeof payload === "object" && "sections" in payload) {
+      const sections = (payload as { sections?: { skills_tutorials?: unknown } }).sections;
+      for (const item of embeddedCatalogItems(sections?.skills_tutorials, "sections.skills_tutorials")) {
+        await upsertCatalogItem(env.DB, item, "upsert");
+      }
+    }
+    for (const id of report.sections.skills_tutorials) {
+      const existing = await getCatalogItem(env.DB, id);
+      if (!existing) {
+        throw new ReportValidationError(`目录中还没有条目 ${id}。请先写入目录，再在报告中引用。`);
+      }
+    }
     const mode = request.method === "PUT" ? "replace" : "insert";
     const result = await upsertReport(env.DB, report, mode);
     return json(
@@ -199,6 +357,47 @@ async function handleWrite(request: Request, env: Env, slugFromPath?: string): P
         result,
         slug: report.slug,
         url: `/r/${report.slug}`,
+      },
+      result === "inserted" ? 201 : 200,
+    );
+  } catch (error) {
+    if (error instanceof ReportValidationError) {
+      return json({ error: error.message }, 400);
+    }
+    throw error;
+  }
+}
+
+async function handleCatalogWrite(
+  request: Request,
+  env: Env,
+  idFromPath?: string,
+): Promise<Response> {
+  const denied = await authorizeWrite(request, env);
+  if (denied) {
+    return denied;
+  }
+
+  let payload: unknown;
+  try {
+    payload = await request.json();
+  } catch {
+    return json({ error: "请求体必须是 JSON" }, 400);
+  }
+
+  try {
+    const item = parseCatalogItem(payload);
+    if (idFromPath && idFromPath !== item.id) {
+      return json({ error: "路径中的 id 与目录条目 id 不一致" }, 400);
+    }
+    const mode = request.method === "PUT" ? "replace" : "insert";
+    const result = await upsertCatalogItem(env.DB, item, mode);
+    return json(
+      {
+        ok: true,
+        result,
+        id: item.id,
+        url: `/skills/${item.id}`,
       },
       result === "inserted" ? 201 : 200,
     );
@@ -237,12 +436,32 @@ export default {
       }
 
       if (request.method === "GET" && path === "/") {
-        return htmlResponse(renderHome(await latestByKind(env.DB), siteOrigin));
+        return htmlResponse(
+          renderHome(await latestByKind(env.DB), siteOrigin, await catalogCount(env.DB)),
+        );
       }
 
       if (request.method === "GET" && (path === "/daily" || path === "/weekly" || path === "/monthly")) {
         const kind = path.slice(1) as ReportKind;
         return htmlResponse(renderArchive(kind, await listReports(env.DB, kind), siteOrigin));
+      }
+
+      if (request.method === "GET" && path === "/skills") {
+        const kindParam = url.searchParams.get("kind");
+        const kind = catalogKindFromQuery(kindParam);
+        if (kindParam && !kind) {
+          return htmlResponse(renderNotFound(siteOrigin, "没有这个目录分类。", path), 404);
+        }
+        return htmlResponse(renderCatalog(await listCatalog(env.DB, kind), siteOrigin, kind));
+      }
+
+      const catalogMatch = path.match(/^\/skills\/([a-z0-9]+(?:-[a-z0-9]+)*)$/);
+      if (request.method === "GET" && catalogMatch) {
+        const item = await getCatalogItem(env.DB, catalogMatch[1]);
+        if (!item) {
+          return htmlResponse(renderNotFound(siteOrigin, "没有找到这条目录。", path), 404);
+        }
+        return htmlResponse(renderCatalogItem(item, siteOrigin));
       }
 
       const reportMatch = path.match(/^\/r\/([A-Za-z0-9-]+)$/);
@@ -251,7 +470,7 @@ export default {
         if (!report) {
           return htmlResponse(renderNotFound(siteOrigin, "没有找到这份报告。", path), 404);
         }
-        return htmlResponse(renderReport(report, siteOrigin));
+        return htmlResponse(renderReport(report, siteOrigin, await catalogMapForReport(env.DB, report)));
       }
 
       if (request.method === "GET" && path === "/api/reports") {
@@ -267,12 +486,34 @@ export default {
         return json(report);
       }
 
+      if (request.method === "GET" && path === "/api/skills") {
+        const kind = catalogKindFromQuery(url.searchParams.get("kind"));
+        return json({ items: await listCatalog(env.DB, kind) });
+      }
+
+      const apiCatalogMatch = path.match(/^\/api\/skills\/([a-z0-9]+(?:-[a-z0-9]+)*)$/);
+      if (request.method === "GET" && apiCatalogMatch) {
+        const item = await getCatalogItem(env.DB, apiCatalogMatch[1]);
+        if (!item) {
+          return json({ error: "没有找到这条目录" }, 404);
+        }
+        return json(item);
+      }
+
       if (request.method === "POST" && path === "/api/reports") {
         return handleWrite(request, env);
       }
 
       if (request.method === "PUT" && apiReportMatch) {
         return handleWrite(request, env, apiReportMatch[1]);
+      }
+
+      if (request.method === "POST" && path === "/api/skills") {
+        return handleCatalogWrite(request, env);
+      }
+
+      if (request.method === "PUT" && apiCatalogMatch) {
+        return handleCatalogWrite(request, env, apiCatalogMatch[1]);
       }
 
       if (path.startsWith("/api/")) {

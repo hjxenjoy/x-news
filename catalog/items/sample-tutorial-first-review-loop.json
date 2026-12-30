@@ -1,0 +1,22 @@
+{
+  "id": "sample-tutorial-first-review-loop",
+  "kind": "tutorial",
+  "title": "【示例】第一次给智能体加审查步骤的教程提纲",
+  "summary": "示例条目，用来展示「教程」分类。虚构提纲按顺序列出：提出改动、运行已有测试、阅读失败输出、再决定是否继续。",
+  "source_url": "https://x.com/example/status/5006",
+  "timestamp": "2026-12-24T10:10:00+08:00",
+  "source_account": "@example",
+  "source_name": "示例账号",
+  "is_sample": true,
+  "collected_at": "2026-12-27T21:00:00+08:00",
+  "evaluation": {
+    "facts": [
+      "本条是示例教程提纲，不是真实逐步教程。",
+      "示例文本强调先跑已有测试，再根据失败输出继续，而不是一次接受全部改动。"
+    ],
+    "opinion": "示例判断：对新手，把审查写成固定步骤，比只说「仔细看看」更容易执行。",
+    "worth_trying": "yes",
+    "audience": "第一次让智能体改代码、需要一套可重复检查顺序的人。",
+    "limits": "没有测试的仓库无法直接套用。示例也没有覆盖权限、密钥和破坏性命令。"
+  }
+}

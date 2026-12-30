@@ -37,7 +37,15 @@
         "new_models": { "$ref": "#/$defs/items" },
         "new_harnesses": { "$ref": "#/$defs/items" },
         "new_tools": { "$ref": "#/$defs/items" },
-        "other_news": { "$ref": "#/$defs/items" }
+        "other_news": { "$ref": "#/$defs/items" },
+        "skills_tutorials": {
+          "type": "array",
+          "description": "Optional fifth section. Older reports may omit it. Each entry is a catalog item id, so the same collected item is stored once in the catalog.",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        }
       }
     },
     "closing": {

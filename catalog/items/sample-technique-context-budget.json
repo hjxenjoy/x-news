@@ -1,0 +1,23 @@
+{
+  "id": "sample-technique-context-budget",
+  "kind": "technique",
+  "title": "【示例】给长任务留出上下文预算",
+  "summary": "示例条目，用来展示「技巧」分类。虚构说明建议在长任务开始时写明必须保留的文件、当前目标和不要重复粘贴的大段日志。",
+  "source_url": "https://x.com/example/status/5004",
+  "timestamp": "2026-12-26T18:20:00+08:00",
+  "source_account": "@example",
+  "source_name": "示例账号",
+  "is_sample": true,
+  "collected_at": "2026-12-27T21:00:00+08:00",
+  "report_slugs": ["monthly-2026-12"],
+  "evaluation": {
+    "facts": [
+      "本条是示例，采集时间早于示例日报，用来确认目录会持续累积，而不是只保留最近一期。",
+      "示例文本讨论的是上下文长度有限时的写法，不是某个模型的官方参数。"
+    ],
+    "opinion": "示例判断：长任务里少贴无关日志，通常比事后抱怨模型忘了前文更有效。",
+    "worth_trying": "yes",
+    "audience": "经常让智能体连续改同一个仓库、对话已经很长的人。",
+    "limits": "上下文预算因模型和框架而异。示例没有给出可直接套用的数字。"
+  }
+}

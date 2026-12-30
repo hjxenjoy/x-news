@@ -10,6 +10,7 @@ const SLUG_RE =
   /^(daily-[0-9]{4}-[0-9]{2}-[0-9]{2}|weekly-[0-9]{4}-W[0-9]{2}|monthly-[0-9]{4}-[0-9]{2})$/;
 const DATE_RE = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
 const SECTIONS = ["new_models", "new_harnesses", "new_tools", "other_news"];
+const CATALOG_ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function fail(file, message) {
   throw new Error(`${file}: ${message}`);
@@ -111,6 +112,22 @@ function validateReport(file, report) {
     }
     report.sections[key].forEach((item, index) => {
       validateItem(file, item, `sections.${key}[${index}]`);
+    });
+  }
+  if (report.sections.skills_tutorials !== undefined) {
+    if (!Array.isArray(report.sections.skills_tutorials)) {
+      fail(file, "sections.skills_tutorials 必须是数组");
+    }
+    const seen = new Set();
+    report.sections.skills_tutorials.forEach((id, index) => {
+      requireString(file, id, `sections.skills_tutorials[${index}]`);
+      if (!CATALOG_ID_RE.test(id)) {
+        fail(file, `sections.skills_tutorials[${index}] 不是合法目录条目 id`);
+      }
+      if (seen.has(id)) {
+        fail(file, `sections.skills_tutorials 中有重复的 id：${id}`);
+      }
+      seen.add(id);
     });
   }
   if (!report.closing || typeof report.closing !== "object") {

@@ -1,0 +1,23 @@
+{
+  "id": "sample-usage-plan-then-implement",
+  "kind": "usage",
+  "title": "【示例】先让智能体写计划，再允许改代码",
+  "summary": "示例条目，用来展示「用法」分类。虚构说明建议把一次任务拆成两步：先产出可核对的计划，确认范围后再改代码。",
+  "source_url": "https://x.com/example/status/5002",
+  "timestamp": "2026-12-27T11:15:00+08:00",
+  "source_account": "@example",
+  "source_name": "示例账号",
+  "is_sample": true,
+  "collected_at": "2026-12-27T21:00:00+08:00",
+  "report_slugs": ["daily-2026-12-27"],
+  "evaluation": {
+    "facts": [
+      "本条是示例，不是真实用法帖。",
+      "示例文本把「先计划、后改动」写成操作顺序，而不是模型能力介绍。"
+    ],
+    "opinion": "示例判断：对会改很多文件的任务，先看计划能减少返工；对一两行的小改动，这一步可能多余。",
+    "worth_trying": "yes",
+    "audience": "刚开始把编程智能体用到真实仓库的人。",
+    "limits": "计划写得再完整，也不能代替测试。示例没有给出任何真实产品的开关名称。"
+  }
+}
