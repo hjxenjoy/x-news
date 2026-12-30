@@ -6,10 +6,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const catalogDir = path.join(root, "catalog", "items");
-const args = new Set(process.argv.slice(2));
+const dirFlag = process.argv.find((arg) => arg.startsWith("--dir="));
+const catalogDir = path.resolve(root, dirFlag ? dirFlag.slice(6) : path.join("catalog", "items"));
+const args = new Set(process.argv.slice(2).filter((arg) => !arg.startsWith("--dir=")));
 const remote = args.has("--remote");
 const local = args.has("--local") || !remote;
+const includeSamples = args.has("--include-samples");
 
 if (remote && args.has("--local")) {
   throw new Error("请只选择 --local 或 --remote 之一");
@@ -58,9 +60,23 @@ if (files.length === 0) {
 }
 
 const statements = [];
+let skippedSamples = 0;
 for (const name of files) {
   const item = JSON.parse(await readFile(path.join(catalogDir, name), "utf8"));
+  if (item.is_sample && !includeSamples) {
+    skippedSamples += 1;
+    continue;
+  }
   statements.push(upsertSql(item));
+}
+
+if (statements.length === 0) {
+  console.log(
+    skippedSamples > 0
+      ? `skipped ${skippedSamples} sample catalog item(s); production import does not write samples`
+      : "catalog 中没有可导入的目录条目",
+  );
+  process.exit(0);
 }
 
 const sqlPath = path.join(os.tmpdir(), `ai-news-catalog-import-${Date.now()}.sql`);
@@ -89,5 +105,5 @@ if (result.status !== 0) {
 }
 
 console.log(
-  `imported ${files.length} catalog item(s) into ${local ? "local" : "remote"} D1; existing ids were updated, other items were left unchanged`,
+  `imported ${statements.length} catalog item(s) into ${local ? "local" : "remote"} D1; skipped ${skippedSamples} sample(s); existing ids were updated, other items were left unchanged`,
 );

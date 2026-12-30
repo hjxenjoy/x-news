@@ -38,11 +38,6 @@
         "source_url": "https://x.com/example/status/4004",
         "timestamp": "2026-12-28T22:15:00+08:00"
       }
-    ],
-    "skills_tutorials": [
-      "sample-agent-skill-repo-rules",
-      "sample-principle-tool-loop",
-      "sample-technique-context-budget"
     ]
   },
   "closing": {

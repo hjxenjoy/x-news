@@ -83,10 +83,37 @@ function validateItem(file, item) {
     requireString(file, fact, `evaluation.facts[${index}]`);
   });
   requireString(file, item.evaluation.opinion, "evaluation.opinion");
-  requireString(file, item.evaluation.audience, "evaluation.audience");
-  requireString(file, item.evaluation.limits, "evaluation.limits");
-  if (!WORTH.has(item.evaluation.worth_trying)) {
+  if (item.evaluation.audience !== undefined) {
+    requireString(file, item.evaluation.audience, "evaluation.audience");
+  }
+  if (item.evaluation.limits !== undefined) {
+    requireString(file, item.evaluation.limits, "evaluation.limits");
+  }
+  if (
+    item.evaluation.worth_trying !== undefined &&
+    !WORTH.has(item.evaluation.worth_trying)
+  ) {
     fail(file, "evaluation.worth_trying 必须是 yes、conditional 或 no");
+  }
+  if (item.verification !== undefined) {
+    requireString(file, item.verification, "verification");
+  }
+  if (item.related_links !== undefined) {
+    if (!Array.isArray(item.related_links)) {
+      fail(file, "related_links 必须是数组");
+    }
+    item.related_links.forEach((href, index) => {
+      requireString(file, href, `related_links[${index}]`);
+      let parsed;
+      try {
+        parsed = new URL(href);
+      } catch {
+        fail(file, `related_links[${index}] 不是合法 URL`);
+      }
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+        fail(file, `related_links[${index}] 只接受 http 或 https`);
+      }
+    });
   }
 }
 

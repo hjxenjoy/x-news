@@ -193,17 +193,39 @@ function parseEvaluation(value: unknown, field: string): CatalogEvaluation {
   if (facts.length === 0) {
     throw new ReportValidationError(`${field}.facts 至少需要一条事实`);
   }
-  const worthTrying = requireString(value.worth_trying, `${field}.worth_trying`);
-  if (!WORTH_TRYING.has(worthTrying as WorthTrying)) {
-    throw new ReportValidationError(`${field}.worth_trying 必须是 yes、conditional 或 no`);
-  }
-  return {
+  const evaluation: CatalogEvaluation = {
     facts,
     opinion: requireString(value.opinion, `${field}.opinion`),
-    worth_trying: worthTrying as WorthTrying,
-    audience: requireString(value.audience, `${field}.audience`),
-    limits: requireString(value.limits, `${field}.limits`),
   };
+  if (value.worth_trying !== undefined && value.worth_trying !== null && value.worth_trying !== "") {
+    const worthTrying = requireString(value.worth_trying, `${field}.worth_trying`);
+    if (!WORTH_TRYING.has(worthTrying as WorthTrying)) {
+      throw new ReportValidationError(`${field}.worth_trying 必须是 yes、conditional 或 no`);
+    }
+    evaluation.worth_trying = worthTrying as WorthTrying;
+  }
+  const audience = optionalText(value.audience, `${field}.audience`);
+  const limits = optionalText(value.limits, `${field}.limits`);
+  if (audience) evaluation.audience = audience;
+  if (limits) evaluation.limits = limits;
+  return evaluation;
+}
+
+function parseRelatedLinks(value: unknown, field: string): string[] | undefined {
+  if (value === undefined || value === null || value === "") {
+    return undefined;
+  }
+  if (!Array.isArray(value)) {
+    throw new ReportValidationError(`${field} 必须是数组`);
+  }
+  const links = value.map((item, index) => {
+    const url = optionalUrl(item, `${field}[${index}]`);
+    if (!url) {
+      throw new ReportValidationError(`${field}[${index}] 必须是合法 URL`);
+    }
+    return url;
+  });
+  return links.length > 0 ? links : undefined;
 }
 
 function parseReportSlugs(value: unknown, field: string): string[] | undefined {
@@ -258,11 +280,15 @@ export function parseCatalogItem(input: unknown, field = "catalog"): CatalogItem
   const image = parseImage(input.image, `${field}.image`);
   const engagement = parseEngagement(input.engagement, `${field}.engagement`);
   const reportSlugs = parseReportSlugs(input.report_slugs, `${field}.report_slugs`);
+  const verification = optionalText(input.verification, `${field}.verification`);
+  const relatedLinks = parseRelatedLinks(input.related_links, `${field}.related_links`);
   if (sourceName) item.source_name = sourceName;
   if (excerpt) item.excerpt = excerpt;
   if (image) item.image = image;
   if (engagement) item.engagement = engagement;
   if (reportSlugs) item.report_slugs = reportSlugs;
+  if (verification) item.verification = verification;
+  if (relatedLinks) item.related_links = relatedLinks;
   return item;
 }
 

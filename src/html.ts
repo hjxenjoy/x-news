@@ -224,10 +224,23 @@ function catalogSourceLine(item: CatalogItem): string {
 
 function evaluationBlock(item: CatalogItem): string {
   const facts = item.evaluation.facts.map((fact) => `<li>${displayText(fact)}</li>`).join("");
+  const worth = item.evaluation.worth_trying
+    ? `<span class="seal">${WORTH_TRYING_LABELS[item.evaluation.worth_trying]}</span>`
+    : "";
+  const meta = [
+    item.evaluation.audience
+      ? `<div><dt>适合谁</dt><dd>${displayText(item.evaluation.audience)}</dd></div>`
+      : "",
+    item.evaluation.limits
+      ? `<div><dt>限度</dt><dd>${displayText(item.evaluation.limits)}</dd></div>`
+      : "",
+  ]
+    .filter(Boolean)
+    .join("");
   return `<section class="eval-block">
     <header class="eval-head">
       <h4>评鉴</h4>
-      <span class="seal">${WORTH_TRYING_LABELS[item.evaluation.worth_trying]}</span>
+      ${worth}
     </header>
     <div class="split">
       <section class="fact-box">
@@ -239,17 +252,20 @@ function evaluationBlock(item: CatalogItem): string {
         <p>${displayText(item.evaluation.opinion)}</p>
       </section>
     </div>
-    <dl class="eval-meta">
-      <div>
-        <dt>适合谁</dt>
-        <dd>${displayText(item.evaluation.audience)}</dd>
-      </div>
-      <div>
-        <dt>限度</dt>
-        <dd>${displayText(item.evaluation.limits)}</dd>
-      </div>
-    </dl>
+    ${meta ? `<dl class="eval-meta">${meta}</dl>` : ""}
   </section>`;
+}
+
+function relatedLinksLine(item: CatalogItem): string {
+  if (!item.related_links || item.related_links.length === 0) {
+    return "";
+  }
+  return `<p class="catalog-reports">相关链接 ${item.related_links
+    .map(
+      (href, index) =>
+        `<a href="${escapeHtml(href)}" rel="noopener noreferrer">${index + 1}</a>`,
+    )
+    .join("、")}</p>`;
 }
 
 function catalogMedia(item: CatalogItem, className = "media"): string {
@@ -282,7 +298,9 @@ function renderCatalogStory(item: CatalogItem, variant: "feature" | "brief"): st
       ${engagementLine(item)}
       <p class="summary">${displayText(item.summary)}</p>
       ${item.excerpt ? `<blockquote class="excerpt"><p>${displayText(item.excerpt)}</p></blockquote>` : ""}
+      ${item.verification ? `<p class="verify"><span>核对</span>${displayText(item.verification)}</p>` : ""}
       ${evaluationBlock(item)}
+      ${relatedLinksLine(item)}
       ${reportLinks}
     </div>
   </article>`;

@@ -40,9 +40,9 @@ export type WorthTrying = "yes" | "conditional" | "no";
 export type CatalogEvaluation = {
   facts: string[];
   opinion: string;
-  worth_trying: WorthTrying;
-  audience: string;
-  limits: string;
+  worth_trying?: WorthTrying;
+  audience?: string;
+  limits?: string;
 };
 
 export type CatalogItem = {
@@ -60,6 +60,8 @@ export type CatalogItem = {
   is_sample: boolean;
   collected_at: string;
   report_slugs?: string[];
+  verification?: string;
+  related_links?: string[];
   evaluation: CatalogEvaluation;
 };
 

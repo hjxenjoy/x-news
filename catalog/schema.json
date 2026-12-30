@@ -93,10 +93,19 @@
       },
       "description": "Reports that also list this item. The catalog still stores the item once."
     },
+    "verification": {
+      "type": "string",
+      "description": "What was checked against the source post or linked pages"
+    },
+    "related_links": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Follow-up posts, official pages, or repositories cited by the item"
+    },
     "evaluation": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["facts", "opinion", "worth_trying", "audience", "limits"],
+      "required": ["facts", "opinion"],
       "properties": {
         "facts": {
           "type": "array",
@@ -110,17 +119,16 @@
           "description": "Editorial opinion and judgment"
         },
         "worth_trying": {
-          "enum": ["yes", "conditional", "no"]
+          "enum": ["yes", "conditional", "no"],
+          "description": "Omit when the draft does not say whether the item is worth trying"
         },
         "audience": {
           "type": "string",
-          "minLength": 1,
-          "description": "Who this item is for"
+          "description": "Who this item is for. Omit when the draft does not say"
         },
         "limits": {
           "type": "string",
-          "minLength": 1,
-          "description": "Limits, caveats, and what the item does not cover"
+          "description": "Limits and caveats. Omit when the draft does not say"
         }
       }
     }
