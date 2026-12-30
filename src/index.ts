@@ -214,6 +214,7 @@ async function serveAsset(request: Request, env: Env): Promise<Response | null> 
   const url = new URL(request.url);
   if (
     url.pathname === "/styles.css" ||
+    url.pathname === "/theme.js" ||
     url.pathname === "/favicon.svg" ||
     url.pathname === "/robots.txt" ||
     url.pathname.startsWith("/media/")

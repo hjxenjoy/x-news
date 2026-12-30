@@ -229,9 +229,22 @@ function layout(options: {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>${escapeHtml(options.title)}</title>
   <meta name="description" content="AI 资讯日报、周报和月报。公开阅读，无需登录。">
   ${canonical}
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("x-news-theme");
+        var theme = stored === "light" || stored === "dark"
+          ? stored
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme;
+      } catch (error) {}
+    })();
+  </script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -244,7 +257,10 @@ function layout(options: {
     <header class="masthead">
       <div class="masthead-top">
         <p class="masthead-kicker">公开阅读 · 北京时间</p>
-        <nav class="nav" aria-label="站点导航">${nav}</nav>
+        <div class="masthead-tools">
+          <nav class="nav" aria-label="站点导航">${nav}</nav>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="切换到深色主题">深色</button>
+        </div>
       </div>
       <div class="masthead-brand">
         <p class="brand-mark">阅</p>
@@ -261,6 +277,7 @@ function layout(options: {
       <p>本站只保存和展示已写好的报告。标记为「示例」的页面用于检查版式，不是真实采集新闻。配图来自来源帖或官方发布页；没有真实图片时使用文字版。公开地址：<a href="${escapeHtml(options.siteOrigin)}">${escapeHtml(options.siteOrigin.replace(/^https:\/\//, ""))}</a></p>
     </footer>
   </div>
+  <script src="/theme.js" defer></script>
 </body>
 </html>`;
 }
