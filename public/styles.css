@@ -63,7 +63,7 @@ html[data-theme="dark"] {
   --notice: #3a2e1c;
   --media-bg: #0e0c0a;
   --plate-ink: #f4eadc;
-  --image-filter: brightness(0.9) contrast(1.04);
+  --image-filter: brightness(0.78) contrast(1.03) saturate(0.92);
   color-scheme: dark;
 }
 
@@ -86,7 +86,7 @@ html[data-theme="dark"] {
     --notice: #3a2e1c;
     --media-bg: #0e0c0a;
     --plate-ink: #f4eadc;
-    --image-filter: brightness(0.9) contrast(1.04);
+    --image-filter: brightness(0.78) contrast(1.03) saturate(0.92);
     color-scheme: dark;
   }
 }
