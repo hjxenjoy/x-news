@@ -1,0 +1,142 @@
+{
+  "slug": "daily-2026-12-31",
+  "kind": "daily",
+  "title": "X 资讯日报 · 2026-12-31",
+  "period_start": "2026-12-31",
+  "period_end": "2026-12-31",
+  "published_at": "2027-01-01T07:50:00+08:00",
+  "is_sample": false,
+  "sections": {
+    "new_models": [
+      {
+        "title": "阿里 Qwen 发布 Qwen-Audio-4 系列：全双工 Live、153 种语言 ASR 与 138 种语言 TTS",
+        "summary": "阿里通义 Qwen 团队发布 Qwen-Audio-4 系列，包含三个面向语音的模型。Live 是原生全双工模型，可同时听和说，对话与任务执行并行；ASR 支持 153 种语言的多模态上下文识别，并带实时说话人分离、视觉上下文和可控文本精修；TTS 支持 138 种语言的可控语音生成，可分别控制音色与说话风格。官方随后称，Qwen-Audio-4-Live 在 Artificial Analysis 语音到语音指数排第 5、在 τ-Voice 2.0 排第 1；ASR 在 AA-WER 语音转文字指数排第 1，词错误率 1.58%；TTS 在两个 Speech Arena 英文榜单排第 1。核对阿里云 Model Studio 文档：Qwen-Audio-4-ASR 由 Model Studio 提供推理。第三方报道称该系列为托管 API，未找到可下载权重。",
+        "source_url": "https://x.com/Alibaba_Qwen/status/2138470285439598687",
+        "timestamp": "2026-12-31 11:00 北京时间",
+        "source_account": "@Alibaba_Qwen",
+        "source_name": "Qwen",
+        "excerpt": "Today we are releasing the Qwen-Audio-4 series, with three specialized models for real-time speech, recognition, and synthesis. Highlights: - Live: A native full-duplex model for real-time voice interaction and agent collaboration. It listens and speaks at the same time, with conversation and task execution running in parallel. - ASR: Multimodal context-enhanced recognition in 153 languages, with real-time speaker diarization, visual context, and controllable text refinement. - TTS: Controllable speech generation in 138 languages, with independent control of voice identity and speaking style.",
+        "engagement": {
+          "likes": 4598,
+          "reposts": 453,
+          "replies": 276,
+          "views": 394889
+        },
+        "verification": "已核对 @Alibaba_Qwen 官方发布帖、同日榜单跟进帖，以及阿里云 Model Studio 的 qwen-audio-4-asr 文档。托管、无公开权重这一点来自 MarkTechPost 2026-12-31 报道，不是官方原帖原句。榜单名次为官方转述 Artificial Analysis。",
+        "developer_note": "适合要接实时语音、转写或合成 API 的开发者先看托管接口；若目标是本地部署，目前没有公开权重可核对。"
+      },
+      {
+        "title": "马斯克宣布下一代模型定名 Grok 5，并向部分用户开放 beta",
+        "summary": "马斯克在 X 表示，新的 Grok 模型在部分真实的 Tesla/SpaceX 工程基准上已经超过所有公开发布的前沿模型，并且还在变好，因此称为 Grok 5。他同时说，已向部分用户开放 Grok 5 beta，用来收集仍需处理的粗糙之处。帖文没有给出公开评测分数、模型卡、价格或全面开放时间。",
+        "source_url": "https://x.com/elonmusk/status/2138440381725319215",
+        "timestamp": "2026-12-31 09:01 北京时间",
+        "source_account": "@elonmusk",
+        "source_name": "Elon Musk",
+        "excerpt": "The new Grok model is now exceeding all publicly released frontier models on some real-world Tesla/SpaceX engineering benchmarks and keeps getting better. Makes sense to call it Grok 5. We have opened up usage of Grok 5 beta to a select number of users for feedback on what rough edges still need to be addressed.",
+        "engagement": {
+          "likes": 77631,
+          "reposts": 5680,
+          "replies": 7954,
+          "views": 7168069
+        },
+        "verification": "已核对 @elonmusk 原帖。性能说法是发言者本人的表述，帖中没有附上可复核的基准表或公开模型页。beta 仅面向部分用户。",
+        "developer_note": "目前只能当作有限 beta 的命名与进展说明，不能据此判断它已经全面可用，或已经在公开基准上领先。"
+      }
+    ],
+    "new_harnesses": [
+      {
+        "title": "OpenCode 发布 Rust 终端预览版 opencode-native 0.1.0-preview.11",
+        "summary": "GitHub 在北京时间 12 月 31 日 05:05 发布 opencode-native 0.1.0-preview.11。发布说明称，opencode-native 是用 Rust 写的新终端客户端，外观和操作接近现有 opencode TUI，并使用同一个 server，下载包内已包含该 server。官方明确这是预览版：已在 Linux x64 上实际运行，并在 Linux 与 Windows 的 CI 中跑完整测试；macOS、Windows 以及 Linux arm64/musl 的下载包已在 CI 构建并签名或校验，但尚未在每个平台上交互测试。相对 preview.10，更新包括登录与 OpenCode Go 引导、允许回退消息但保留文件改动、同一步工具仍在运行时先显示已完成的回复文本，以及把内置 server 从 opencode 2.6.7 升到 2.7.0。这不是全新 Harness 首发，而是预览客户端的一次迭代。X 上只有低互动的转述帖。",
+        "source_url": "https://x.com/wangxiaochmzkb/status/2138438801643229657",
+        "timestamp": "2026-12-31 08:55 北京时间",
+        "source_account": "@wangxiaochmzkb",
+        "source_name": "OpenCode GitHub 发布说明",
+        "excerpt": "OpenCode 的 Rust 终端预览版 opencode-native 0.1.0-preview.11 加了这个选项。还有个小变化，同一步的工具还在跑，写完的回复就能先显示了。",
+        "engagement": {
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 15
+        },
+        "verification": "已核对 GitHub 发布 cli-rs-v0.1.0-preview.11（2026-12-30T21:05:08Z，即北京时间 12 月 31 日 05:05）的说明。X 帖是二手转述，互动很低；版本、预览状态和功能以 GitHub 发布说明为准。同日 GitHub 上 oh-my-pi v19.9.1（北京时间 05:49）是补丁修复，未找到对应的正式发布帖，因此不单列。",
+        "developer_note": "已经在用 OpenCode、并想试 Rust 终端客户端的人可以看预览说明；官方写明部分平台尚未交互测试，不适合直接当成稳定替换。"
+      }
+    ],
+    "new_tools": [
+      {
+        "title": "sermakarevich 开源 memorch：面向多种编程 Agent 的记忆调度实现",
+        "summary": "开发者 sermakarevich 发布开源项目 memorch，并配文介绍 Google DeepMind 相关论文 MemOrch。README 称 memorch 是给 AI 编程助手用的记忆辅助工具，可用于 Claude Code、Antigravity（agy）、Codex 和 OpenCode。它针对每个提示，把候选记忆分成三类：Active（公开使用）、Shadow（在后台遵守但不主动说出）和 Unused（不使用），并在回答后再检查草稿。项目实现的是论文 “Memory Is Not Enough: Multi-Axis Utilization of Long-Term Memory in LLMs” 的思路。GitHub 仓库 sermakarevich/memorch 创建于北京时间 12 月 31 日 17:39，许可证为 Unlicense。",
+        "source_url": "https://x.com/sermakarevich/status/2138576323664859315",
+        "timestamp": "2026-12-31 18:01 北京时间",
+        "source_account": "@sermakarevich",
+        "source_name": "sermakarevich",
+        "excerpt": "An implementation and short breakdown of @GoogleDeepMind new MemOrch paper (arXiv:2612.45291) - a harness-agnostic memory governor for @claudeai, @antigravity, Codex, and OpenCode.",
+        "engagement": {
+          "likes": 123,
+          "reposts": 12,
+          "replies": 43,
+          "views": 8580
+        },
+        "verification": "已核对原帖及 github.com/sermakarevich/memorch README：确认支持上述四种编程助手、三类记忆划分，以及仓库创建时间。这是第三方实现，不是 DeepMind 官方发布的产品。",
+        "developer_note": "适合已经在给编程 Agent 维护长期记忆、并遇到记忆被误用的人阅读思路。仓库很新，星标很少，不宜直接当成经过充分验证的生产组件。"
+      }
+    ],
+    "other_news": [
+      {
+        "title": "Tibo 为十二月发布透明度不足道歉，并预告还会再做一次额度重置",
+        "summary": "北京时间 12 月 31 日 12:13，OpenAI Codex 负责人 Tibo（@thsottiaux）发帖道歉，称十二月连续发布 GPT-6.3 Astra、原生音视频理解、Codex Persistent mode、Skydive、GPT-Live-1.2 和 GPT-Ada，本应更透明。他写道，曾给 Astra 3 倍用量，后来发现这个数字在使用中下降，并多次介入；用户不应靠打开 X 通知来判断当晚额度会怎样。他表示，何时重置速率限制由人决定，这次是他本人；查阅日志后，他确认速率限制在被他关闭之前一直按设计工作。他也承认，在宣布那是今年最后一次重置时，其实已经安排了另一次，并写 “See you tomorrow.” 北京时间 13:36，他回复 @Cowsep：“Tomorrow = Reset”。这仍是预告，帖中没有说重置已经生效，也没有给出具体钟点。",
+        "source_url": "https://x.com/thsottiaux/status/2138488687654748540",
+        "timestamp": "2026-12-31 12:13 北京时间",
+        "source_account": "@thsottiaux",
+        "source_name": "Tibo",
+        "excerpt": "In the interest of full transparency, at the time of announcing the last reset of the year, I had already scheduled another one. See you tomorrow.",
+        "engagement": {
+          "likes": 66214,
+          "reposts": 3020,
+          "replies": 7232,
+          "views": 6987954
+        },
+        "verification": "已核对 @thsottiaux 道歉原帖，以及 13:36 的回复 https://x.com/thsottiaux/status/2138509638547222619 。两条都发生在北京时间 12 月 31 日，内容是道歉和次日重置预告，不是重置已经完成的公告。",
+        "developer_note": "对依赖 Codex 额度的人，这是一次关于重置安排的说明；在看到重置实际生效之前，不宜按已经恢复额度来排任务。"
+      },
+      {
+        "title": "中国公布《人工智能法（草案）》，公开征求意见",
+        "summary": "NPC Observer 在北京时间 12 月 31 日 22:53 发帖称，中国公布《人工智能法》（人工智能法）草案，公开征求意见至 2027 年 1 月 29 日，并附上中文 PDF。已下载该 PDF，封面标题为“中华人民共和国人工智能法 (草案)”，共 21 页。第一条写明立法目的包括保障人工智能以人为本、完善人工智能治理。第三条写明，在境内开发、提供、使用人工智能适用本法，境外组织或个人向境内提供人工智能也适用本法。征求意见截止日期来自该帖，PDF 前两页未见同一句截止日期。",
+        "source_url": "https://x.com/NPC_Observer/status/2138649827034419666",
+        "timestamp": "2026-12-31 22:53 北京时间",
+        "source_account": "@NPC_Observer",
+        "source_name": "NPC Observer",
+        "excerpt": "BREAKING: China has released a draft Artificial Intelligence Law (人工智能法) for public comment through January 29, 2027.",
+        "engagement": {
+          "likes": 207,
+          "reposts": 47,
+          "replies": 10,
+          "views": 89572
+        },
+        "verification": "已核对原帖，并下载其链接的 PDF（npcobserver.com/wp-content/uploads/2026/12/Artificial-Intelligence-Law-Draft.pdf），确认文件是《中华人民共和国人工智能法（草案）》。这是草案征求意见，不是已经通过的法律。",
+        "developer_note": "做面向中国市场的模型或应用的团队可以阅读草案文本；在正式通过前，不应把草案条款当成已经生效的义务。"
+      }
+    ],
+    "skills_tutorials": [
+      "flaviocopes-research-visuals-skill",
+      "addyosmani-improve-verification-after-bugs"
+    ]
+  },
+  "closing": {
+    "summary": "2026 年 12 月 31 日的公开 X 上，可核对的新模型主要是 Qwen-Audio-4 系列，以及马斯克宣布的 Grok 5 有限 beta。编程 Harness 没有看到全新框架首发，只有 OpenCode 的 Rust 终端预览版 preview.11。工具侧有第三方开源的 memorch。热点还包括 Tibo 的道歉与次日重置预告，以及《人工智能法（草案）》公开征求意见。技巧方面，Flavio Copes 实测了 Google 的 research-visuals skill，Addy Osmani 补充了验证闭环应随漏掉的 bug 改进。",
+    "facts": [
+      "Qwen 于北京时间 12 月 31 日 11:00 发布 Qwen-Audio-4 系列，包括 Live、ASR 和 TTS；Model Studio 文档列出了 qwen-audio-4-asr 的转写与说话人分离能力。",
+      "马斯克于北京时间 12 月 31 日 09:01 称新模型定名 Grok 5，并向部分用户开放 beta；帖中没有公开基准表。",
+      "GitHub 于北京时间 12 月 31 日 05:05 发布 opencode-native 0.1.0-preview.11，说明写明这是预览版，且部分平台尚未交互测试。",
+      "Tibo 于北京时间 12 月 31 日 12:13 道歉并预告另一次重置，13:36 回复 “Tomorrow = Reset”；当日这两条帖没有宣布重置已经生效。",
+      "NPC Observer 于北京时间 12 月 31 日 22:53 称《人工智能法》草案公开征求意见至 2027 年 1 月 29 日；所附 PDF 标题为该草案。"
+    ],
+    "opinions": [
+      "值得开发者实际查看的是 Qwen-Audio-4 的托管语音接口，以及 research-visuals 里“按图表类型选择 SVG、HTML 或图像模型”的做法。前者要先确认自己能否接受云端调用，后者在 macOS 上还有作者写明的 Chrome 路径问题。",
+      "Grok 5 的传播热度很高，但目前是部分用户 beta，性能判断来自马斯克本人，缺少可复核的公开评测，不宜据此更换主力模型。",
+      "opencode-native preview.11 是预览迭代，不是新的 Harness 发布。已经使用 OpenCode 的人可以看发布说明，其他人不必为了这一版专门迁移。",
+      "memorch 的三类记忆划分对理解“记忆该不该用”有参考价值，但它是新建的第三方实现，适合先读 README 和小范围试用，不适合直接接入关键流程。",
+      "Tibo 的重置仍是预告。安排重度 Codex 任务时，应以额度是否已经恢复为准，而不是以预告为准。"
+    ]
+  }
+}
