@@ -1,53 +1,386 @@
 {
   "slug": "monthly-2026-12",
   "kind": "monthly",
-  "title": "【示例】AI 资讯月报 · 2026 年 12 月",
+  "title": "X 资讯月报 · 2026 年 12 月",
   "period_start": "2026-12-01",
   "period_end": "2026-12-31",
-  "published_at": "2026-12-29T10:00:00+08:00",
-  "is_sample": true,
+  "published_at": "2027-01-01T07:50:00+08:00",
+  "is_sample": false,
   "sections": {
     "new_models": [
       {
-        "title": "【示例】本月虚构模型进展回顾",
-        "summary": "示例月报条目，用来检查月报页面的长文阅读、栏目顺序和文末综述。内容不是真实月度采集。",
-        "source_url": "https://x.com/example/status/4001",
-        "timestamp": "2026-12-20T12:00:00+08:00"
+        "title": "智谱 GLM-5.4：12 月 2 日开放 API，12 月 23 日开放权重",
+        "summary": "智谱 12 月 2 日宣布 GLM-5.4 API 在开放平台和合作生态可用，称其采用 Loop Transformer 架构，价格与 GLM-5.3 相同。12 月 23 日官方再宣布 GLM-5.4 开放权重，并支持 SGLang、vLLM、TokenSpeed 和 Transformers 部署。核对：Hugging Face 上 zai-org/GLM-5.4 创建于 2026-12-01（UTC），许可证标记为 other。",
+        "source_url": "https://x.com/Zai_org/status/2127978422441767192",
+        "timestamp": "2026-12-02 12:09 北京时间",
+        "source_account": "@Zai_org",
+        "verification": "API 上线见本帖；开放权重见 https://x.com/Zai_org/status/2135764857261838341（2026-12-23 23:49 北京时间）。已对照 Hugging Face 模型页。"
+      },
+      {
+        "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate",
+        "summary": "Google DeepMind 发布两款原生音频模型：Gemini 4 Live 用于更快、更自然的语音对话，复杂任务可选用思考；Gemini 4 Live Translate 用于 70 多种语言的口语翻译。Google AI 同日发帖称两者带来更快速度、更高质量和实时音视频体验。",
+        "source_url": "https://x.com/GoogleDeepMind/status/2128176059686248660",
+        "timestamp": "2026-12-03 01:14 北京时间",
+        "source_account": "@GoogleDeepMind",
+        "verification": "Google DeepMind 官方帖。未另行核对开发者 API 是否同步开放。"
+      },
+      {
+        "title": "MiniMax 发布 MiniMax M4",
+        "summary": "MiniMax 发布 M4：总参数 2.74T，激活 66B，上下文 100 万 token。官方称其降低对 HBM 的依赖，面向软件工程、专业工作、芯片设计、金融和电脑操作等任务，并给出约 100 TPS、每百万输入 0.8 美元、输出 3.1 美元的说法。发布帖写明开放权重随后提供。核对：GitHub MiniMax-AI/MiniMax-M4 的 README 仍写 “We will release the weights soon.”",
+        "source_url": "https://x.com/MiniMax__AI/status/2128508504067436763",
+        "timestamp": "2026-12-03 23:15 北京时间",
+        "source_account": "@MiniMax__AI",
+        "verification": "已对照官方发布帖和 GitHub MiniMax-AI/MiniMax-M4 README：截至本次核对，权重尚未放出。"
+      },
+      {
+        "title": "阿里开源 Qwen4-35B-A3B",
+        "summary": "Qwen 宣布 Qwen4-35B-A3B 以 Apache 2.0 开放权重。这是原生多模态 MoE，总参数 35B、激活 3B，原生 100 万 token 上下文。官方称其超过稠密模型 Qwen3.8-27B，并以约三分之一的规模达到 Qwen3.8-Flash-Next 的水平，量化后可在单卡运行。",
+        "source_url": "https://x.com/Alibaba_Qwen/status/2128672205282435077",
+        "timestamp": "2026-12-04 10:06 北京时间",
+        "source_account": "@Alibaba_Qwen",
+        "verification": "已对照 Hugging Face Qwen/Qwen4-35B-A3B，许可证 apache-2.0。性能对比为官方说法。"
+      },
+      {
+        "title": "Google 发布图像模型 Nano Banana 3",
+        "summary": "Gemini 应用账号宣布 Nano Banana 3 和新的图像体验，主打精确编辑、新风格和模板，面向全球用户免费推出，并称其为目前最好的图像模型。",
+        "source_url": "https://x.com/GeminiApp/status/2130354931924148633",
+        "timestamp": "2026-12-09 01:32 北京时间",
+        "source_account": "@GeminiApp",
+        "verification": "Google 官方 Gemini 应用账号帖。“最好”是官方表述。"
+      },
+      {
+        "title": "阿里发布用代码统一视觉、语言和音频的 Qwen-SVG",
+        "summary": "Qwen 发布 Qwen-SVG，把图像、文字和声音写成可阅读的代码：形状用 path，文字用 text，运动用 transform，声音用 cosine 系数，并可在浏览器中解码。官方提供主页、论文和 GitHub。",
+        "source_url": "https://x.com/Alibaba_Qwen/status/2130971078004724007",
+        "timestamp": "2026-12-10 18:21 北京时间",
+        "source_account": "@Alibaba_Qwen",
+        "verification": "已对照 GitHub QwenLM/Qwen-SVG 的 README，仓库创建于 2026-12-08（UTC）。"
+      },
+      {
+        "title": "OpenAI 发布 GPT-6.3 Astra",
+        "summary": "OpenAI 发布 GPT-6.3 Astra，称其在编程、视觉设计和专业工作上达到新的前沿水平，并是更好的协作者。当天开始向 Plus、Pro、Business 推出，同一套餐用量是 GPT-6.2 Astra 的 3 倍。开发者帖称它是面向编程、专业工作和设计的新旗舰，并原生理解音频和视频。API 型号 gpt-6.3-astra，标准价格与 GPT-6.2 Astra 相同，面向 Plus、Pro、Business、Enterprise 和 Edu。",
+        "source_url": "https://x.com/OpenAI/status/2131466959531442389",
+        "timestamp": "2026-12-12 03:11 北京时间",
+        "source_account": "@OpenAI",
+        "verification": "OpenAI 官方帖。套餐和 API 价格见同日后续帖 https://x.com/OpenAI/status/2131479599213351401 。"
+      },
+      {
+        "title": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214",
+        "summary": "DeepSeek 发布 V4.1-Flash-1214，已在网页、App 和 API 上线，API 调用方式不变。官方称其通过并行工具调用缩短端到端任务时间，智能体能力更强；基准上可与体量大数倍的开源模型相比，但与领先闭源模型仍有差距。",
+        "source_url": "https://x.com/deepseek_ai/status/2132452693746864478",
+        "timestamp": "2026-12-14 20:28 北京时间",
+        "source_account": "@deepseek_ai",
+        "verification": "已对照 Hugging Face deepseek-ai/DeepSeek-V4.1-Flash-1214，许可证 MIT。基准结论为官方说法。"
+      },
+      {
+        "title": "Mistral 发布 Mistral 5 Nano 与 Flash（NemoChonks）",
+        "summary": "Mistral 发布开放模型 Mistral 5 Nano 和 Flash。Nano 为 95B 总参数、7B 激活；Flash 为 422B 总参数、24B 激活。官方称 Nano 以约十分之一的规模提供前沿级能力，Flash 能匹配 DeepSeek、GLM 和 Qwen 的最新模型且体积约小 33%。两者与 NVIDIA 在 Nemotron Coalition 中联合预训练。",
+        "source_url": "https://x.com/MistralAI/status/2133629913743663493",
+        "timestamp": "2026-12-18 02:26 北京时间",
+        "source_account": "@MistralAI",
+        "verification": "已对照 Hugging Face mistralai/NemoChonk-Nano-95B-A7B-Preview 与 mistralai/NemoChonk-Flash-422B-A24B-Preview，均为 Preview，许可证标记为 other。性能比较为官方说法。"
+      },
+      {
+        "title": "OpenAI 发布语音模型 GPT-Live-1.2",
+        "summary": "OpenAI 发布 GPT-Live-1.2，可同时听、说和看。新增实时视频、更好的推理和指令遵循、手机屏幕共享，以及 ChatGPT 中的 15 个新声音。Plus、Pro、Business 和 Enterprise 用户在 ChatGPT 与 Codex 中默认使用它；免费和 Go 用户使用 GPT-Live-1.2 Quip。开发者可在 API 中使用，包括全双工视频。",
+        "source_url": "https://x.com/OpenAI/status/2133960979360985268",
+        "timestamp": "2026-12-19 00:21 北京时间",
+        "source_account": "@OpenAI",
+        "verification": "OpenAI 官方帖。可用范围见同线程后续说明。"
+      },
+      {
+        "title": "Meta 发布 30B 开放权重模型 Muse Glimmer 1.5",
+        "summary": "Meta 发布 Muse Glimmer 1.5，30B 开放权重，面向智能体和编程，可在支持的 Mac 或单张消费级 GPU 的 PC 上本地运行。官方称它沿用 1.0 的高效架构并完全重训，工具调用更少、本地运行更快，并以 Apache 2.0 发布，同时开源本地推理包 muse-inference。",
+        "source_url": "https://x.com/AIatMeta/status/2134035004175028414",
+        "timestamp": "2026-12-19 05:16 北京时间",
+        "source_account": "@AIatMeta",
+        "verification": "已对照 Hugging Face meta-models/Muse-Glimmer-1.5-30B，许可证 apache-2.0。该仓库创建于 2026-12-10（UTC），早于这条官方发布帖。"
+      },
+      {
+        "title": "Anthropic 发布 Claude Opus 5.6 和 Claude Sonnet 5.6",
+        "summary": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6，称两者在编程、分析和设计上比上一代更强。官方更新日志标注 12 月 21 日（美国时间）正式可用；API 价格与 5.5 相同；Sonnet 5.6 思考始终开启；结构化输出不再保证符合 schema。两者可用于 Claude Code，并已在 GitHub Copilot 正式可用。Claude Code v2.1.354 将二者设为多数套餐的默认 Opus 和 Sonnet。",
+        "source_url": "https://x.com/claudeai/status/2135097185549070631",
+        "timestamp": "2026-12-22 03:36 北京时间",
+        "source_account": "@claudeai",
+        "verification": "沿用第 52 周周报已对照的 Claude 官方更新日志；并核对 Claude Code v2.1.354 发布说明中的默认模型变更。"
+      },
+      {
+        "title": "月之暗面发布 Kimi K3.2 Flash，12 月 29 日上线 API",
+        "summary": "Kimi 发布首个 Flash 模型 K3.2 Flash，主打速度和成本，100 万 token 上下文，原生支持图片和视频输入，先在 Kimi Work、Kimi Code、Kimi.ai 和 Kimi App 上线。官方博客写明 API 定价每百万输入 0.30 美元、输出 1.20 美元，发布时 API 和权重将在随后几周开放，难题上仍不如 K3.1 Pro。12 月 29 日官方宣布该模型已在 Kimi API 上线，并补充缓存输入每百万 0.006 美元。",
+        "source_url": "https://x.com/Kimi_Moonshot/status/2135195945151471724",
+        "timestamp": "2026-12-22 10:09 北京时间",
+        "source_account": "@Kimi_Moonshot",
+        "verification": "发布与 API 上线分别见本帖和 https://x.com/Kimi_Moonshot/status/2137580165806903682 。此前日报和周报已对照 Kimi 官方技术博客和 API 文档。"
+      },
+      {
+        "title": "OpenAI 的 GPT-Ada 与 GPT-6.2 Cyber 均为定向开放",
+        "summary": "OpenAI 推出 Voyager 计划，首个模型 GPT-Ada 在早期测试中用于芯片设计、内核优化、软件工程和游戏开发等，未公布公开价格和全面开放日期。次日 OpenAI 发布 GPT-6.2 Cyber，称其为自家最擅长发现漏洞、编写补丁并对修复做红队测试的模型，同时扩大 Daybreak Blue 测试范围。",
+        "source_url": "https://x.com/OpenAI/status/2135014448427565210",
+        "timestamp": "2026-12-21 22:08 北京时间",
+        "source_account": "@OpenAI",
+        "verification": "GPT-6.2 Cyber 见 https://x.com/OpenAI/status/2135114759423078503（2026-12-22 04:46 北京时间）。第 52 周周报记录：GitHub 称 GPT-Ada 在 Copilot 中向少量客户私有预览；GPT-6.2 Cyber 为定向开放。"
+      },
+      {
+        "title": "腾讯开源 Hy4.1 flash，蚂蚁百灵开源 Ling-3.3-flash",
+        "summary": "腾讯发布 Hy4.1 flash，称其比 Hy4 flash 更擅长文档、表格、幻灯片和前端生成，OSWorld 2.1 任务成功率 74.9%，权重已开放，vLLM 和 SGLang 首日支持。蚂蚁百灵随后开源 Ling-3.3-flash：原生多模态 MoE，总参数 560B，每 token 激活 25B，上下文 100 万 token，当时称 API 即将推出。",
+        "source_url": "https://x.com/TencentHunyuan/status/2135963306020180200",
+        "timestamp": "2026-12-24 12:58 北京时间",
+        "source_account": "@TencentHunyuan",
+        "verification": "Ling-3.3-flash 见 https://x.com/AntLingAGI/status/2136548667024883920（2026-12-26 03:44 北京时间）。第 52 周周报已核对 Hugging Face：Hy4.1 flash 许可证为 tencent-hy-license，Ling-3.3-flash 为 MIT。基准为厂商自报。"
+      },
+      {
+        "title": "阿里发布图像编辑模型 Qwen-Image-3.5",
+        "summary": "Qwen 发布 Qwen-Image-3.5，支持文生图、图生图和多轮编辑。官方主打 100 多轮连续编辑保持一致性、最多融合 10 张参考图、原生 RGBA 透明背景和多语言文字渲染。定价为输入每张 0.008 美元，输出 1K 每张 0.012 美元、2K 每张 0.024 美元。此前日报核对：仅通过 QwenCloud 与阿里云百炼托管调用，未开放本地权重。",
+        "source_url": "https://x.com/Alibaba_Qwen/status/2138184689110405281",
+        "timestamp": "2026-12-30 16:05 北京时间",
+        "source_account": "@Alibaba_Qwen",
+        "verification": "沿用 12 月 30 日日报的核对：闭源托管 API，无开源权重；榜单分数为官方转述。"
+      },
+      {
+        "title": "阿里发布 Qwen-Audio-4 系列",
+        "summary": "Qwen 发布 Qwen-Audio-4 系列三款语音模型。Live 是原生全双工模型，可同时听和说，对话与任务执行并行。ASR 支持 153 种语言的多模态上下文识别，含实时说话人分离、视觉上下文和可控文本润色。TTS 支持 138 种语言，可分别控制音色和说话风格。官方随后称该系列已全球可用。本次未在 Hugging Face 检索到对应的官方权重仓库。",
+        "source_url": "https://x.com/Alibaba_Qwen/status/2138470285439598687",
+        "timestamp": "2026-12-31 11:00 北京时间",
+        "source_account": "@Alibaba_Qwen",
+        "verification": "Qwen 官方发布帖。Hugging Face 按 Qwen-Audio-4 检索未找到对应官方模型页，因此不把它写成已开放权重。"
+      },
+      {
+        "title": "马斯克称 Grok 5 beta 已向少量用户开放",
+        "summary": "马斯克发帖称，新的 Grok 模型在部分真实的 Tesla/SpaceX 工程基准上超过所有已公开发布的前沿模型，并认为应称为 Grok 5。他表示已向少量用户开放 Grok 5 beta，以收集仍需改进之处的反馈。这不是面向公众的正式发布。",
+        "source_url": "https://x.com/elonmusk/status/2138440381725319215",
+        "timestamp": "2026-12-31 09:01 北京时间",
+        "source_account": "@elonmusk",
+        "verification": "来源为马斯克本人帖子。未找到 xAI 官方账号的对应发布帖，也未核对公开模型卡或 API。"
       }
     ],
     "new_harnesses": [
       {
-        "title": "【示例】本月虚构 Harness 生态回顾",
-        "summary": "示例月报条目。真实月报后续可回顾 Codex CLI、Claude Code、DeepSeek Harness、Pi、oh-my-pi、OpenCode 等框架；本条仅供排版检查。",
-        "source_url": "https://x.com/example/status/4002",
-        "timestamp": "2026-12-22T17:45:00+08:00"
+        "title": "Codex 为 GPT-6.3 Astra 加入 Persistent mode",
+        "summary": "OpenAI 开发者账号宣布 Codex 和 API 新增 persistent mode：可以设定截止时间，或让 GPT-6.3 Astra 一直做到任务完成。官方举例包括迁移大型代码库、模拟大量使用方式。OpenAI 另一帖称，在 persistent mode 下模型可以花更长时间反复试验，并在 KernelGen 1P 上比最高 effort 更常写出正确且高性能的内核。",
+        "source_url": "https://x.com/OpenAIDevs/status/2131467829304320247",
+        "timestamp": "2026-12-12 03:15 北京时间",
+        "source_account": "@OpenAIDevs",
+        "verification": "OpenAI 官方开发者帖。基准表述为官方说法。"
+      },
+      {
+        "title": "OpenCode 2.6.0 改用原生桌面，告别 Electron",
+        "summary": "OpenCode v2.6.0 的发布说明写明：桌面端和网页端改到基于 Rune 的原生实现，不再使用 Electron。官方称最高快 100 倍，Windows 任务管理器中可低至 40 MB CPU / 90 MB GPU，安装包最多小 40%，并自动从 v2.5.1 迁移。同时加入实验性的 Psychoscript GUI 插件。",
+        "source_url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0",
+        "timestamp": "2026-12-17 16:44 北京时间",
+        "source_account": "anomalyco/opencode",
+        "verification": "来源为 GitHub 发布页，发布于 2026-12-17 08:44 UTC。性能数字为 OpenCode 自述。"
+      },
+      {
+        "title": "Claude Code 12 月持续更新，v2.1.353 起 MCP 技能正式可用",
+        "summary": "Claude Code 在 12 月发布多个正式版本。v2.1.353（北京时间 12 月 19 日）写明来自 MCP 服务器的 Skills 正式可用。v2.1.354 加入 Claude Opus 5.6 和 Sonnet 5.6，并在多数套餐上作为默认模型。12 月 24 日的 ClaudeDevs 帖称，Claude Code Projects 可以互相发消息：一个项目可以询问另一个项目并带回结果，面向 Pro、Max 和 Ultra。当月最后一个正式版是 12 月 24 日的 v2.1.358。",
+        "source_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+        "timestamp": "2026-12-19 04:34 北京时间",
+        "source_account": "anthropics/claude-code",
+        "verification": "版本内容来自 GitHub 发布页。Projects 互发消息见 https://x.com/ClaudeDevs/status/2135828462955081861（2026-12-24 04:02 北京时间）。"
+      },
+      {
+        "title": "Codex CLI 12 月正式版从 0.175.0 到 0.180.0",
+        "summary": "openai/codex 在 12 月发布了多个正式版本，包括 0.175.0、0.176.1、0.177.x、0.178.0、0.179.0 和 0.180.0。0.180.0 于北京时间 12 月 23 日发布：codex exec 和 codex review 支持 --effort，符合条件的 workspace-write 会话默认自动审批审查，可跟踪长时间运行的 MCP 任务，并修复 Linux 沙箱权限问题。此后到 12 月 31 日只有 0.181.0 的 alpha 预发布。",
+        "source_url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+        "timestamp": "2026-12-23 09:47 北京时间",
+        "source_account": "openai/codex",
+        "verification": "来源为 GitHub 发布页。0.180.0 的功能摘要沿用第 52 周周报。"
+      },
+      {
+        "title": "Pi 发布 1.8.0 至 1.12.0，并推出 Pi Roam 公开测试版",
+        "summary": "earendil-works/pi 在 12 月发布 1.8.0、1.9.0、1.9.1、1.10.0、1.11.0 和 1.12.0。1.10.0 加入 GPT-6.3 Astra。1.11.0 加入 Claude Opus 5.6、Sonnet 5.6 和 Gemini Helium。1.12.0 主要是修复。Pi 团队 12 月 22 日发布 Pi Roam 公开测试版：带生成式界面的桌面应用，本机安装服务后可从浏览器访问。",
+        "source_url": "https://x.com/pidotdev/status/2135086931742728508",
+        "timestamp": "2026-12-22 02:56 北京时间",
+        "source_account": "@pidotdev",
+        "verification": "Pi 版本来自 GitHub 发布页。Pi Roam 沿用第 52 周周报：第三方称其为公开 alpha，且测试版尚无沙箱。"
+      },
+      {
+        "title": "OpenCode 发布 2.7.0",
+        "summary": "OpenCode 2.7.0 于北京时间 12 月 29 日 16:51 发布。Code Mode 脚本可以通过 fetch(\"opencode:///api/...\") 调用允许列表中的 OpenCode API，并受 opencode_api 权限控制。独立的 webfetch 工具被移除，网页抓取改到 Code Mode 的 fetch()。子智能体默认会等后台任务完成再回报。升级时要注意内置 plan 智能体默认拒绝 opencode_api。",
+        "source_url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
+        "timestamp": "2026-12-29 16:51 北京时间",
+        "source_account": "anomalyco/opencode",
+        "verification": "已对照 GitHub anomalyco/opencode 的 v2.7.0 发布说明。12 月 29 日日报记录未找到 OpenCode 官方账号当天的发布帖。"
+      },
+      {
+        "title": "DeepSeek Harness 12 月仍处于预发布",
+        "summary": "deepseek-ai/deepseek-harness 在 12 月的发布均为预发布，包括 0.2.3、0.3.0 和 0.4.0 系列。0.4.0-rc.1 新增会话全文搜索、辅助模型配置和多本地目录工作区。12 月 29 日的 v0.4.0-rc.2 修复新建文件权限和分叉按钮；同日还有 v0.4.1-alpha.1。本次核对的发布列表中没有正式版。",
+        "source_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.2",
+        "timestamp": "2026-12-29 19:27 北京时间",
+        "source_account": "deepseek-ai/deepseek-harness",
+        "verification": "来源为 GitHub 发布页。所列 12 月版本均标记为 prerelease。"
+      },
+      {
+        "title": "OpenBMB 开源桌面智能体框架 CPM-o Desktop",
+        "summary": "OpenBMB 推出开源桌面框架 CPM-o Desktop，由 12 月 29 日开源的 MiniCPM-o 5.5 驱动，支持实时语音、摄像头和屏幕共享的全双工交互，并可语音指挥 Codex 与 Claude Code、接入 MCP。12 月 30 日更新包含 Apple Silicon 本地运行和 macOS 上的 LivePilot 电脑操控。",
+        "source_url": "https://x.com/OpenBMB/status/2138104001665310735",
+        "timestamp": "2026-12-30 10:44 北京时间",
+        "source_account": "@OpenBMB",
+        "verification": "沿用 12 月 30 日日报对 GitHub OpenBMB/CPM-o-Desktop 的核对。"
+      },
+      {
+        "title": "oh-my-pi 12 月多次发版，12 月 31 日发布 v19.9.1",
+        "summary": "can1357/oh-my-pi 在 12 月发布了从 v19.4 到 v19.9 的多个正式版本。北京时间 12 月 31 日 05:49 发布 v19.9.1：修复直接调用 Anthropic 时费用和用量按实际服务档位统计，修复远程压缩截断 emoji 导致后续请求 HTTP 400；并让音频和视频进入 Gemini，视频进入支持它的 Chat Completions 模型。",
+        "source_url": "https://github.com/can1357/oh-my-pi/releases/tag/v19.9.1",
+        "timestamp": "2026-12-31 05:49 北京时间",
+        "source_account": "can1357/oh-my-pi",
+        "verification": "来源为 GitHub 发布页。未找到对应的官方 X 发布帖。"
+      },
+      {
+        "title": "Mistral 改进 Vibe Harness",
+        "summary": "Mistral 称改进后的 Vibe Harness 在 Artificial Analysis Coding Agent Index 上，Nano 从 31 升到 42，Flash 从 43 升到 47。成绩为 Mistral 自报。",
+        "source_url": "https://x.com/MistralAI/status/2136113685974421903",
+        "timestamp": "2026-12-24 22:56 北京时间",
+        "source_account": "@MistralAI",
+        "verification": "沿用第 52 周周报：Mistral 官方帖，成绩为自报。"
       }
     ],
     "new_tools": [
       {
-        "title": "【示例】本月虚构工具软件回顾",
-        "summary": "示例月报条目，用来确认工具类新闻在月报中的展示方式。",
-        "source_url": "https://x.com/example/status/4003",
-        "timestamp": "2026-12-18T09:30:00+08:00"
+        "title": "OpenAI 在 ChatGPT 桌面应用推出电脑操作功能 Skydive",
+        "summary": "OpenAI 发布 Skydive：用说话或打字告诉它要做什么，由它操作电脑。当天开始在 macOS 的 ChatGPT 桌面应用中，向 EEA、英国和瑞士以外的 Pro 用户，以及各地的 Business Premium 用户推出。12 月 19 日 OpenAI 开发者账号称 Skydive 支持 Windows。",
+        "source_url": "https://x.com/OpenAI/status/2132557293476823050",
+        "timestamp": "2026-12-15 03:24 北京时间",
+        "source_account": "@OpenAI",
+        "verification": "OpenAI 官方帖。Windows 支持见 https://x.com/OpenAIDevs/status/2134039628982423836（2026-12-19 05:34 北京时间）。"
+      },
+      {
+        "title": "Claude 测试保存网站登录，并推出 3D Builds 测试版",
+        "summary": "Claude 可以保存网站登录信息并在任务需要时登录，默认每次登录需批准，在美国 Pro、Max、Ultra 套餐以测试版推出。随后 Claude 推出 3D Builds 测试版：描述一个物体，在模拟中试用，然后打印或自己制作。",
+        "source_url": "https://x.com/claudeai/status/2135407515081064800",
+        "timestamp": "2026-12-23 00:10 北京时间",
+        "source_account": "@claudeai",
+        "verification": "3D Builds 见 https://x.com/claudeai/status/2135497794446372898（2026-12-23 06:08 北京时间）。均为 Anthropic 官方帖。"
+      },
+      {
+        "title": "OpenAI Agents API 测试版加入三个预置智能体",
+        "summary": "OpenAI 开发者账号称，Agents API 测试版提供可定制的预置智能体，分别用于 CI 故障诊断、代码审查和安全审查。",
+        "source_url": "https://x.com/OpenAIDevs/status/2135824420178682339",
+        "timestamp": "2026-12-24 03:46 北京时间",
+        "source_account": "@OpenAIDevs",
+        "verification": "沿用第 52 周周报：OpenAI 官方帖。"
+      },
+      {
+        "title": "Unsloth 发布 Dynamic v3.5 量化，以及本地多模态套件 Creative Studio",
+        "summary": "Unsloth 发布动态量化算法 Dynamic v3.5，首批用于 Qwen4-35B-A3B 的 GGUF，并称可在 16GB 内存上运行。12 月 30 日又发布免费开源的 Unsloth Creative Studio，可在本地生成和编辑图像、音频与视频，并提供兼容 OpenAI 接口的本地端点。",
+        "source_url": "https://x.com/UnslothAI/status/2137572385423606208",
+        "timestamp": "2026-12-28 23:32 北京时间",
+        "source_account": "@UnslothAI",
+        "verification": "Creative Studio 见 https://x.com/UnslothAI/status/2138283930663149622（2026-12-30 22:39 北京时间）。此前日报已对照 Unsloth 文档、Hugging Face 和官方页面。基准为 Unsloth 自测。"
+      },
+      {
+        "title": "Codex Cloud 可构建并预览 iPhone 应用",
+        "summary": "OpenAI 开发者账号宣布，可以在 Codex Cloud 中描述 iOS 应用，并在聊天旁边查看实时预览。此前日报记录：预览支持 iPhone 和 iPad 应用开发；媒体转述支持文档称预览在浏览器中运行，只支持部分 SwiftUI，真正构建、签名并安装到设备仍需要运行 Xcode 的 Mac。",
+        "source_url": "https://x.com/OpenAIDevs/status/2137619257206976604",
+        "timestamp": "2026-12-29 02:38 北京时间",
+        "source_account": "@OpenAIDevs",
+        "verification": "沿用 12 月 29 日日报。浏览器预览限制来自媒体对支持文档的转述。"
+      },
+      {
+        "title": "Kimi 上线生命科学插件早期版",
+        "summary": "月之暗面在 Kimi Work 等产品中推出 Kimi Life Science Plugin 早期版，包含 20 项科研技能并接入 10 多个数据库。官方标明这是早期版本。",
+        "source_url": "https://x.com/Kimi_Moonshot/status/2138113841242529881",
+        "timestamp": "2026-12-30 11:23 北京时间",
+        "source_account": "@Kimi_Moonshot",
+        "verification": "沿用 12 月 30 日日报对官方说明的核对。"
+      },
+      {
+        "title": "Google AI Studio 预告可从编程智能体免费部署应用",
+        "summary": "Logan Kilpatrick 预告，之后可以从 Antigravity、Codex、Claude Code、OpenCode 等编程智能体把应用部署到 Google AI Studio，且完全免费。当时处于早期访问测试，没有上线日期、额度和限制。",
+        "source_url": "https://x.com/OfficialLoganK/status/2137237622418530322",
+        "timestamp": "2026-12-28 01:22 北京时间",
+        "source_account": "@OfficialLoganK",
+        "verification": "沿用 12 月 28 日日报：Google 员工本人预告，不是正式发布。"
       }
     ],
     "other_news": [
       {
-        "title": "【示例】本月虚构行业热点回顾",
-        "summary": "示例月报条目，用来检查其他热点新闻在月报中的位置和样式。",
-        "source_url": "https://x.com/example/status/4004",
-        "timestamp": "2026-12-28T22:15:00+08:00"
+        "title": "OpenAI 称与 SpaceX 达成协议，将包括 Astra 在内的模型带到 Build",
+        "summary": "OpenAI 发帖称，OpenAI 与 SpaceX 达成新协议，把包括 Astra 在内的 OpenAI 模型带到 Build（原 Cursor），以便这些模型继续出现在开发者日常使用的工具中。",
+        "source_url": "https://x.com/OpenAI/status/2128275305320399293",
+        "timestamp": "2026-12-03 07:49 北京时间",
+        "source_account": "@OpenAI",
+        "verification": "OpenAI 官方帖。"
+      },
+      {
+        "title": "Anthropic 试点限制内部模型用于自我改进的速度",
+        "summary": "Anthropic 称，在 14 天内，一个新的内部前沿模型可用于安全和其他工作，但不能用于构建更强的模型，并公开了试点经验。",
+        "source_url": "https://x.com/AnthropicAI/status/2135163825662177436",
+        "timestamp": "2026-12-22 08:01 北京时间",
+        "source_account": "@AnthropicAI",
+        "verification": "沿用第 52 周周报：Anthropic 官方帖。"
+      },
+      {
+        "title": "假期期间多次出现 Codex 用量重置，Tibo 在 12 月 31 日再作说明",
+        "summary": "12 月下旬到月底，Tibo 多次预告或确认 Codex 用量重置。12 月 30 日他称开始发放一轮重置，并提示接下来一段时间这是最后一次。12 月 31 日 12:13，他发帖道歉，称 12 月集中发布 GPT-6.3 Astra、Persistent mode、Skydive、GPT-Live-1.2 和 GPT-Ada 等，透明度不够；并说宣布“年度最后一次重置”时，其实已经安排了另一次，最后写 “See you tomorrow.” 同日稍后他回复 “Tomorrow = Reset”。",
+        "source_url": "https://x.com/thsottiaux/status/2138488687654748540",
+        "timestamp": "2026-12-31 12:13 北京时间",
+        "source_account": "@thsottiaux",
+        "verification": "已读取该帖全文。次日重置的再次确认见 https://x.com/thsottiaux/status/2138509638547222619（2026-12-31 13:36 北京时间）。"
+      },
+      {
+        "title": "Google 披露圣诞节测试环境中部分 Gemini 4 代码被复制",
+        "summary": "此前日报记录：Google 披露攻击者于 12 月 24 日至 25 日侵入独立云端测试环境，复制了已公开模型 Gemini 4 Hydrogen 与 Gemini 4 Carbon 的部分代码。Alphabet 于 12 月 29 日向美国 SEC 提交 Form 8-K。Google 表示目前无证据显示模型遭篡改，或涉及用户、客户及训练数据泄露。",
+        "source_url": "https://x.com/GCSA_COM/status/2138176121237852451",
+        "timestamp": "2026-12-30 15:31 北京时间",
+        "source_account": "@GCSA_COM",
+        "verification": "沿用 12 月 30 日日报：已对照报道与 SEC Form 8-K。来源帖不是 Google 官方账号。"
+      },
+      {
+        "title": "Mistral Vibe 云沙箱安全事件被转述",
+        "summary": "12 月 28 日日报记录：据转述，不明第三方访问了 2026 年 11 月 3 日和 4 日创建的少量 Vibe 沙箱，源代码、上传文件、会话记录以及存放的凭据可能暴露。当时未找到 Mistral 官方 X 说明。",
+        "source_url": "https://x.com/Killa_RunaX/status/2137306050839601472",
+        "timestamp": "2026-12-28 05:54 北京时间",
+        "source_account": "@Killa_RunaX",
+        "verification": "沿用 12 月 28 日日报：第三方转述，未找到 Mistral 官方公开说明。"
+      },
+      {
+        "title": "Sam Altman 提议设立联邦 AI 监管机构",
+        "summary": "Altman 称模型在一些重要方面已比人更聪明，提议设立联邦机构，保护人们免受严重伤害，并确保广泛获得 AI 及其好处。",
+        "source_url": "https://x.com/sama/status/2135841878721589325",
+        "timestamp": "2026-12-24 04:56 北京时间",
+        "source_account": "@sama",
+        "verification": "沿用第 52 周周报：本人帖子。"
       }
+    ],
+    "skills_tutorials": [
+      "feizi-popular-coding-agent-skills-eval",
+      "anthropic-rethinking-claude-code-best-practices",
+      "mengto-skills",
+      "suercha-chinese-agent-learning-path",
+      "jfrog-leaderboardcoup-malicious-skills",
+      "mattpocock-skills",
+      "boris-cherny-ci-checks-from-past-bugs",
+      "google-gemini-gemini-skills",
+      "addy-osmani-hand-claude-code-bigger-work",
+      "addy-osmani-shift-left-checks",
+      "sidkharche-context-engineering-explained",
+      "poteto-three-skills-judgment",
+      "nvidia-skill2env",
+      "simonw-coding-agents-edit-video-retrospective",
+      "sidkharche-agent-skills-explained",
+      "amitesh-five-coding-agent-habits-to-drop"
     ]
   },
   "closing": {
-    "summary": "这是 2026 年 12 月的示例月报。它与示例日报、示例周报一起，用来确认三种报告都能独立打开和归档。",
+    "summary": "2026 年 12 月的公开讨论里，模型发布很密：上旬有 GLM-5.4 API、MiniMax M4、Qwen4-35B-A3B 和 Gemini 音频模型，中旬有 GPT-6.3 Astra、DeepSeek-V4.1-Flash-1214、Mistral 5 和 GPT-Live-1.2，下旬有 Claude 5.6、Kimi K3.2 Flash，以及月底的 Qwen-Image-3.5 和 Qwen-Audio-4。编程智能体这边，Codex 增加了可长时间运行的 Persistent mode，OpenCode 2.6.0 把桌面端改成原生实现，Claude Code、Pi、OpenCode 和 oh-my-pi 持续发版，DeepSeek Harness 仍停在预发布。电脑操作产品 Skydive 在月中上线。技巧与教程方面，目录里已有的 12 月条目被本期月报引用，没有重复写入。",
     "facts": [
-      "本页是示例月报，slug 为 monthly-2026-12。",
-      "文末综述把事实和观点分成两组列出。"
+      "12 月已公开的模型包括：GLM-5.4（12 月 2 日 API，12 月 23 日开放权重）、MiniMax M4、Qwen4-35B-A3B、Gemini 4 Live、Nano Banana 3、Qwen-SVG、GPT-6.3 Astra、DeepSeek-V4.1-Flash-1214、Mistral 5 Nano/Flash、GPT-Live-1.2、Muse Glimmer 1.5、Claude Opus 5.6 与 Sonnet 5.6、Kimi K3.2 Flash、GPT-Ada、GPT-6.2 Cyber、Hy4.1 flash、Ling-3.3-flash、Qwen-Image-3.5 和 Qwen-Audio-4。",
+      "MiniMax M4 发布时写明开放权重随后提供；GitHub README 在本次核对时仍写权重即将发布。Qwen-Image-3.5 此前日报核对为托管 API，未开放权重。",
+      "马斯克在 12 月 31 日称 Grok 5 beta 已向少量用户开放，并给出内部工程基准上的比较。未找到 xAI 官方发布页。",
+      "Codex CLI 12 月最后一个正式版是 0.180.0。Claude Code 12 月最后一个正式版是 v2.1.358。OpenCode 正式版包括 2.6.0 和 2.7.0。DeepSeek Harness 12 月发布均为预发布。",
+      "OpenAI 在 12 月 15 日推出 Skydive，先在 macOS 的部分付费用户中推出，12 月 19 日称支持 Windows。",
+      "Tibo 在 12 月 31 日的长帖中回顾 12 月的发布和用量重置，并写明在宣布年度最后一次重置时已经安排了另一次。",
+      "本期技巧与教程引用目录中 16 条已有条目，这些条目的来源时间都在 2026 年 12 月。没有新增目录条目。"
     ],
     "opinions": [
-      "示例观点：月报应帮助读者看到趋势，但趋势判断需要标明是观点，并与可核对事实分开。"
+      "对已经在用 Claude Code、Codex、Pi 或 OpenCode 的开发者，12 月更实际的变化是默认模型和运行方式：Claude Code 默认切到 5.6，Codex 增加 Persistent mode，OpenCode 桌面端换成原生实现。升级前值得看默认模型和权限变化，而不是只看发布热度。",
+      "本地或自托管可以优先看已开放权重的模型：Qwen4-35B-A3B、DeepSeek-V4.1-Flash-1214、Muse Glimmer 1.5，以及后来开放权重的 GLM-5.4。MiniMax M4 在权重放出前不适合按可本地部署来安排。",
+      "Kimi K3.2 Flash 在 12 月 29 日上线 API 后，才适合用自己的高频任务和 K3.1 Pro 比成本。官方也说过难题上 K3.1 Pro 仍然更强。",
+      "GPT-Ada、GPT-6.2 Cyber 和 Grok 5 beta 都不是普通开发者可以直接选用的公开版本，现阶段不宜据此更换主力模型。",
+      "DeepSeek Harness 整个 12 月都是预发布，适合继续观望或只在非关键项目试用。",
+      "Skydive 和 CPM-o Desktop 的电脑操作值得在可随时打断的本地任务上试，不适合直接交给不可逆操作。",
+      "目录里关于 skill 的条目有一个共同提醒：流行 skill 不一定提高结果，来路不明的 skill 还可能带恶意脚本。更稳妥的做法是在自己的仓库里对比，并先阅读 SKILL.md 和附带脚本。"
     ]
   }
 }
