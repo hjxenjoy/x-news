@@ -1,0 +1,22 @@
+{
+  "id": "sample-article-eval-before-switch",
+  "kind": "article",
+  "title": "【示例】换模型之前，先固定一组自己的评测题",
+  "summary": "示例条目，用来展示「文章」分类。虚构文章主张：比较大模型或智能体时，先准备一组自己的任务和通过标准，再看公开榜单。",
+  "source_url": "https://x.com/example/status/5005",
+  "timestamp": "2026-12-25T16:50:00+08:00",
+  "source_account": "@example",
+  "source_name": "示例账号",
+  "is_sample": true,
+  "collected_at": "2026-12-27T21:00:00+08:00",
+  "evaluation": {
+    "facts": [
+      "本条是示例文章，没有对应真实长文。",
+      "示例文本把公开榜单和自备评测题分开讨论。"
+    ],
+    "opinion": "示例判断：自备评测题更接近自己的工作，但题量太少时结论也不稳。",
+    "worth_trying": "conditional",
+    "audience": "准备更换默认模型或智能体框架、又不完全相信宣传数字的读者。",
+    "limits": "示例没有提供题库。真实评测还要记录模型版本、提示词和运行环境。"
+  }
+}

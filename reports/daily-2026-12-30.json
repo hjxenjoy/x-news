@@ -1,0 +1,176 @@
+{
+  "slug": "daily-2026-12-30",
+  "kind": "daily",
+  "title": "X 资讯日报 · 2026-12-30",
+  "period_start": "2026-12-30",
+  "period_end": "2026-12-30",
+  "published_at": "2026-12-31T07:45:00+08:00",
+  "is_sample": false,
+  "sections": {
+    "new_models": [
+      {
+        "title": "阿里 Qwen 发布图像生成与多轮编辑模型 Qwen-Image-3.5",
+        "summary": "阿里通义 Qwen 团队发布 Qwen-Image-3.5，支持文生图、图生图与多轮编辑。官方主打 100+ 轮连续编辑保持像素级一致性、最多融合 10 张参考图、原生四通道 RGBA 透明背景输出及多语言文字渲染。定价为输入 $0.008/张（1K/2K），输出 $0.012/张（1K）、$0.024/张（2K）。据官方引用的榜单成绩，该模型在 Arena 图像编辑拿到 1481 分，在 Artificial Analysis 图像编辑排第 5。核对：仅通过 QwenCloud 与阿里云百炼 Model Studio 托管调用，未开放本地权重或量化版。",
+        "source_url": "https://x.com/Alibaba_Qwen/status/2138184689110405281",
+        "timestamp": "2026-12-30 16:05 北京时间",
+        "source_account": "@Alibaba_Qwen",
+        "source_name": "Qwen",
+        "excerpt": "Today we are releasing Qwen-Image-3.5, a new image generation and editing model! Main upgrades: Stable through 100+ edit rounds; Up to 10 reference images; Native RGBA transparency; Price: Input $0.008 / image, Output $0.012 / image (1K), $0.024 / image (2K).",
+        "engagement": {
+          "likes": 10345,
+          "reposts": 928,
+          "replies": 450,
+          "views": 727095
+        },
+        "verification": "已核对 @Alibaba_Qwen 官方发布帖及公开报道：确认为闭源托管 API 模型（QwenCloud / Model Studio），无开源权重；榜单分数为官方转述 Arena 与 Artificial Analysis 数据。",
+        "developer_note": "对需要低单价多轮局部改图、原生透明通道（如海报与游戏素材管线）的开发者值得测 API；如果只做本地开源部署则暂不适用。"
+      }
+    ],
+    "new_harnesses": [
+      {
+        "title": "OpenBMB 发布开源全双工多模态桌面智能体框架 CPM-o Desktop（含 LivePilot）",
+        "summary": "OpenBMB 正式推出开源桌面 Agent Harness「CPM-o Desktop」，由 12 月 29 日开源的 MiniCPM-o 5.5 驱动。采用双模型架构，支持实时语音、摄像头与屏幕共享的全双工交互——后台执行多步骤任务的同时可随时开口打断、追问或修改需求，并支持语音直接指挥 Codex 与 Claude Code、自定义模型及接入 MCP。核对 GitHub 仓库更新日志：12 月 30 日同步上线 Apple Silicon Mac（建议 32GB 统一内存）一键本地运行 MiniCPM-o 5.5 Q4_K_M，以及面向 macOS 的类 Skydive 全双工电脑操控功能 LivePilot。",
+        "source_url": "https://x.com/OpenBMB/status/2138104001665310735",
+        "timestamp": "2026-12-30 10:44 北京时间",
+        "source_account": "@OpenBMB",
+        "source_name": "OpenBMB",
+        "excerpt": "Meet CPM-o Desktop: an open-source full-duplex omni agent harness powered by MiniCPM-o 5.5! Talk to your AI agent while it works. Interrupt anytime, ask follow-up questions, or change instructions mid-task. Voice-Driven Coding: Direct Codex and Claude Code with natural speech.",
+        "engagement": {
+          "likes": 371,
+          "reposts": 34,
+          "replies": 84,
+          "views": 15922
+        },
+        "verification": "已核对 github.com/OpenBMB/CPM-o-Desktop README：确认项目开源，12 月 30 日更新记录包含 Apple Silicon 本地一键运行 Q4_K_M（建议 32GB 内存）及 macOS LivePilot CUA 功能；底座模型 MiniCPM-o 5.5 于 12 月 29 日在 Hugging Face 与 ModelScope 开源。",
+        "developer_note": "把“实时语音打断”做成独立桌面 Harness 并桥接 Codex / Claude Code 是很有意思的交互方向，且支持本地跑与 MCP 扩展，Mac 开发者值得关注，但桌面级电脑操控的稳定性仍需实测。"
+      }
+    ],
+    "new_tools": [
+      {
+        "title": "Unsloth 开源本地多模态创作套件 Unsloth Creative Studio",
+        "summary": "Unsloth 发布免费开源的本地多模态工具 Unsloth Creative Studio，可在 Mac（Apple Silicon）、Windows 与 Linux 上 100% 本地生成和编辑图像、音频与视频，内置 FLUX 3、Qwen-Image、MiniMax-H3、LTX-2.5、Kokoro、PocketTTS 等模型，提供自定义内核加速推理与训练，并暴露兼容 OpenAI 接口的本地图像、语音、转录与视频 API（小型语音模型可无 GPU 离线运行）。",
+        "source_url": "https://x.com/UnslothAI/status/2138283930663149622",
+        "timestamp": "2026-12-30 22:39 北京时间",
+        "source_account": "@UnslothAI",
+        "source_name": "Unsloth AI",
+        "excerpt": "Meet Unsloth Creative Studio. Create images, audio and video 100% locally. Open-source. Works on Mac, Windows, Linux. FLUX 3, Qwen-Image, MiniMax-H3, Kokoro & more. Custom kernels for fast inference & training.",
+        "engagement": {
+          "likes": 1307,
+          "reposts": 135,
+          "replies": 109,
+          "views": 95901
+        },
+        "verification": "已核对 unsloth.ai/creative 官方页面及 github.com/unslothai/unsloth：确认提供 macOS (.dmg)、Windows (.exe)、Linux (.deb) 安装包与 OpenAI 兼容本地端点。",
+        "developer_note": "对开发者最实用的点不是图形界面本身，而是把本地生图/语音/视频统一封装成 OpenAI 兼容本地 API，便于直接接进现有工具或 Agent 管线。"
+      },
+      {
+        "title": "Moonshot AI 上线科研插件 Kimi Life Science Plugin（早期版）",
+        "summary": "Moonshot AI 在 Kimi Work、kimi.ai 以及 Kimi Hosted Agents (KHA) API 推出 Kimi Life Science Plugin，内置 20 项生命科学科研技能并接入 10+ 专业数据库，面向日常科研工作流。官方在同期文章中明确标注其为早期版本，并坦承 Kimi 在复杂科研推理任务上与前沿模型仍存在差距。",
+        "source_url": "https://x.com/Kimi_Moonshot/status/2138113841242529881",
+        "timestamp": "2026-12-30 11:23 北京时间",
+        "source_account": "@Kimi_Moonshot",
+        "source_name": "Kimi.ai",
+        "excerpt": "For everyday research, we're introducing the Kimi Life Science Plugin in Kimi Work and on Kimi.ai. 20 scientific skills. 10+ databases. This is an early release, and we welcome your feedback!",
+        "engagement": {
+          "likes": 2377,
+          "reposts": 187,
+          "replies": 114,
+          "views": 122918
+        },
+        "verification": "已核对 kimi.ai/news/open-model-for-science（2026-12-30 更新）：确认同步开放 Kimi Hosted Agents 插件 API 访问，官方明确说明属于早期版本。",
+        "developer_note": "垂直行业把“技能包 + 专业数据库”打包成 Hosted Agent Plugin 是典型落地形态；非生命科学开发者可作为产品形态参考，不必专门迁移。"
+      },
+      {
+        "title": "Cloudflare 展示面向 Agent 的无状态浏览器 Kitesurf 演示（kitesurf.dev）",
+        "summary": "Cloudflare Developers 在 X 重点展示面向 AI Agent 的无状态浏览器 Kitesurf 与在线演示页 kitesurf.dev，引发超过 83 万次浏览。Kitesurf 不启动 Chromium 容器，而是基于 Rust/WebAssembly（如 Blitz）直接在 Cloudflare Workers 的 V8 Isolate 上解析 HTML/CSS、执行 JS 并兼容 Chrome DevTools Protocol（CDP）。核对时间：Kitesurf 并非 12 月 30 日首发，它最早于 2026 年 8 月发布、11 月 13 日以 Apache 2.0 协议开源，30 日为官方再次推流演示。",
+        "source_url": "https://x.com/CloudflareDev/status/2138024122987020325",
+        "timestamp": "2026-12-30 05:27 北京时间",
+        "source_account": "@CloudflareDev",
+        "source_name": "Cloudflare Developers",
+        "excerpt": "A stateless web browser built for agents https://kitesurf.dev",
+        "engagement": {
+          "likes": 5818,
+          "reposts": 504,
+          "replies": 148,
+          "views": 831790
+        },
+        "verification": "已核对 kitesurf.dev 与 Cloudflare 官方博客（blog.cloudflare.com/kitesurf-open-source/，发布于 2026-11-13）：确认为实验性浏览器引擎、Apache 2.0 开源，非 12-30 首发新品。",
+        "developer_note": "如果你在 Cloudflare Workers 上做轻量网页抓取、截图或 Agent 浏览，Kitesurf 的无容器思路很有吸引力；但目前仍属实验引擎，对复杂前端站点的兼容性不能直接等同于完整 Chromium。"
+      }
+    ],
+    "other_news": [
+      {
+        "title": "OpenAI Codex 负责人 Tibo 宣布启动节前最后一次额度重置",
+        "summary": "北京时间 12 月 30 日 09:37，OpenAI Codex 负责人 Tibo（@thsottiaux）确认开始发放新一轮额度重置，预计在太平洋时间 12 月 29 日 18:00（北京时间 12 月 30 日 10:00）前完成全量生效，并明确提示“接下来一段时间这是最后一次，好好利用”。该帖互动量突破 2.25 万赞、342 万浏览。",
+        "source_url": "https://x.com/thsottiaux/status/2138086935554113935",
+        "timestamp": "2026-12-30 09:37 北京时间",
+        "source_account": "@thsottiaux",
+        "source_name": "Tibo",
+        "excerpt": "OK. We're going, will be propagated by 6pm PST. Last one for a bit, make it count and happy holidays to you all.",
+        "engagement": {
+          "likes": 22580,
+          "reposts": 881,
+          "replies": 4896,
+          "views": 3421552
+        },
+        "verification": "已核对 @thsottiaux 本人原帖及时间换算（6pm PST Dec 29 = 2026-12-30 10:00 北京时间）。",
+        "developer_note": "近期频繁送重置的窗口告一段落，接下来安排重度 Codex 任务时应按正常配额规划。"
+      },
+      {
+        "title": "Google 披露圣诞节云端测试环境遭入侵：Gemini 4 Hydrogen 与 Carbon 部分代码被复制",
+        "summary": "Google 披露攻击者于 12 月 24–25 日利用涉及员工凭证的漏洞侵入独立云端测试环境，复制了已公开模型 Gemini 4 Hydrogen 与 Gemini 4 Carbon 的部分代码。Alphabet 已于 12 月 29 日向美国 SEC 提交 Form 8-K（Item 1.05 重大网络安全事件）备案。Google 表示目前无证据显示模型遭篡改、存在内部人员勾结，或涉及用户、客户及训练数据泄露，但尚未说明凭证泄露方式与入侵持续时间。",
+        "source_url": "https://x.com/GCSA_COM/status/2138176121237852451",
+        "timestamp": "2026-12-30 15:31 北京时间",
+        "source_account": "@GCSA_COM",
+        "source_name": "GCSA",
+        "excerpt": "Even Google Got Hacked: Gemini 4 Model Code Stolen. Two Gemini 4 models compromised. One vulnerability involving an employee credential.",
+        "engagement": {
+          "likes": 594,
+          "reposts": 76,
+          "replies": 52,
+          "views": 516310
+        },
+        "verification": "已对照 gHacks 12 月 30 日报道与 Alphabet SEC Form 8-K（12 月 29 日提交）核实：被复制的是测试环境中的 Gemini 4 Hydrogen/Carbon 代码，目前未披露用户数据受损；X 帖中情绪化评论不作为事实采用。",
+        "developer_note": "属于大厂模型资产与研发环境安全警钟，但按当前披露未波及线上 API 与用户数据，开发者无需为此紧急停用 Gemini 服务。"
+      },
+      {
+        "title": "Simon Willison 实测 OpenAI Skydive 语音操控 Mac 建模并发送 3D 打印",
+        "summary": "开发者 Simon Willison 在 X 分享自己用 OpenAI Skydive 在 Mac 上语音操控 Bambu Studio 的体验：直接口述简单 3D 物体描述，由 Agent 完成建模并发送到 3D 打印机，称这是“最接近托尼·斯塔克贾维斯的体验”。该帖获 3,258 赞与 12.6 万浏览，成为 30 日开发者圈讨论“全双工桌面操控”的代表案例。",
+        "source_url": "https://x.com/simonw/status/2138085313545457866",
+        "timestamp": "2026-12-30 09:30 北京时间",
+        "source_account": "@simonw",
+        "source_name": "Simon Willison",
+        "excerpt": "Using OpenAI's Skydive to voice control Bambu Studio on my Mac, describing a simple 3D object out loud which it then models and sends to the printer, is the most Tony Stark Jarvis experience I've ever had",
+        "engagement": {
+          "likes": 3258,
+          "reposts": 131,
+          "replies": 387,
+          "views": 126219
+        },
+        "verification": "已核对 @simonw 原帖，为开发者本人一线使用反馈（主观体验描述，非系统评测）。",
+        "developer_note": "与同日 OpenBMB 发布 macOS LivePilot 相呼应：语音 + 桌面 GUI 操控正在从演示走向小范围可用，但仍适合低风险、可人工把关的创意或本地任务。"
+      }
+    ],
+    "skills_tutorials": [
+      "sidkharche-agent-skills-explained",
+      "amitesh-five-coding-agent-habits-to-drop",
+      "simonw-coding-agents-edit-video-retrospective"
+    ]
+  },
+  "closing": {
+    "summary": "2026 年 12 月 30 日的 X 科技圈没有出现颠覆性的基础文本大模型首发，重心集中在“多模态落地、全双工桌面交互与编程 Agent 工作流提效”三条线。对一线开发者而言，真正值得动手试的是 Unsloth Creative Studio 的本地 OpenAI 兼容多模态 API、清理过期规则文件与按需调高推理深度的工程习惯，以及参考 Simon Willison 用编码 Agent 驱动 ffmpeg 跑通非代码本地流水线的思路；而 Cloudflare Kitesurf 属于旧开源项目再推流、Google 圣诞节安全事件虽热度高但未波及用户数据，理性围观即可。",
+    "facts": [
+      "阿里通义于 12 月 30 日发布闭源托管图像模型 Qwen-Image-3.5，主打 100+ 轮编辑一致性与原生 RGBA 输出，1K 输出定价 $0.012/张。",
+      "OpenBMB 开源桌面框架 CPM-o Desktop 于 12 月 30 日新增 Apple Silicon 本地一键运行 MiniCPM-o 5.5 Q4_K_M 与 macOS LivePilot 电脑操控。",
+      "Unsloth 发布免费开源的本地多模态工具 Unsloth Creative Studio，覆盖 Mac/Windows/Linux 并提供 OpenAI 兼容本地端点。",
+      "Cloudflare 30 日展示的 Kitesurf 无状态浏览器实为 2026 年 8 月发布、11 月 13 日以 Apache 2.0 开源的实验引擎。",
+      "OpenAI Codex 负责人 Tibo 宣布启动节前最后一次额度重置（预计北京时间 12 月 30 日 10:00 前全量生效）；Alphabet 就圣诞节测试环境 Gemini 4 代码遭复制向 SEC 提交 Form 8-K。"
+    ],
+    "opinions": [
+      "最值得马上落地到日常开发的不是新工具，而是工作流减法：定期清理过期的 CLAUDE.md / AGENTS.md 规则，默认低/中等推理深度、失败再升级，避免盲目开子 Agent 烧额度。",
+      "本地多模态工具正在向“统一本地 OpenAI API”收拢，Unsloth Creative Studio 降低了给现有 Agent 接本地图像与语音能力的门槛，值得本地有 Apple Silicon 或独显的开发者试用。",
+      "全双工语音 + 桌面操控（Skydive、CPM-o Desktop LivePilot）热度明显上升，但现阶段更适合可随时目视介入的本地辅助任务，不宜直接交给它执行不可逆的生产操作。",
+      "Qwen-Image-3.5 和 Kitesurf 都带有较强的传播热度：前者仅限云端托管且评测分数主要看榜单，适合先拿真实业务图小流量压测；后者虽无容器很惊艳，但在复杂现代网页兼容性上仍不能直接替代 Chromium。"
+    ]
+  }
+}

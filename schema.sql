@@ -1,9 +1,10 @@
--- Canonical D1 schema for AI news reports.
+-- Canonical D1 schema for AI news reports and the skills catalog.
 -- Apply with migrations in normal use:
 --   npx wrangler d1 migrations apply ai-news-reports --local
 --   npx wrangler d1 migrations apply ai-news-reports --remote
 --
--- This file matches migrations/0001_create_reports.sql and is kept for readers
+-- This file matches migrations/0001_create_reports.sql and
+-- migrations/0002_create_catalog_items.sql, and is kept for readers
 -- who want the schema in one place.
 
 CREATE TABLE IF NOT EXISTS reports (
@@ -25,6 +26,29 @@ CREATE INDEX IF NOT EXISTS idx_reports_kind_published
 
 CREATE INDEX IF NOT EXISTS idx_reports_published
   ON reports (published_at DESC);
+
+CREATE TABLE IF NOT EXISTS catalog_items (
+  id TEXT PRIMARY KEY,
+  kind TEXT NOT NULL CHECK (
+    kind IN ('agent_skill', 'usage', 'principle', 'technique', 'article', 'tutorial')
+  ),
+  title TEXT NOT NULL,
+  summary TEXT NOT NULL,
+  source_url TEXT NOT NULL UNIQUE,
+  timestamp TEXT NOT NULL,
+  source_account TEXT NOT NULL,
+  is_sample INTEGER NOT NULL DEFAULT 0 CHECK (is_sample IN (0, 1)),
+  collected_at TEXT NOT NULL,
+  body_json TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_catalog_kind_collected
+  ON catalog_items (kind, collected_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_catalog_collected
+  ON catalog_items (collected_at DESC);
 
 -- Insert a new report. Fails if the slug already exists, so an older report
 -- cannot be overwritten by accident.

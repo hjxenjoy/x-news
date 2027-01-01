@@ -1,0 +1,23 @@
+{
+  "id": "sample-principle-tool-loop",
+  "kind": "principle",
+  "title": "【示例】智能体靠工具循环推进，而不是一次写完答案",
+  "summary": "示例条目，用来展示「原理」分类。虚构说明解释：智能体通常根据当前观察选择工具，读取结果后再决定下一步，而不是一次生成全部操作。",
+  "source_url": "https://x.com/example/status/5003",
+  "timestamp": "2026-12-27T13:05:00+08:00",
+  "source_account": "@example",
+  "source_name": "示例账号",
+  "is_sample": true,
+  "collected_at": "2026-12-27T21:00:00+08:00",
+  "report_slugs": ["daily-2026-12-27", "monthly-2026-12"],
+  "evaluation": {
+    "facts": [
+      "本条是示例，用来检查原理类条目的事实与观点是否分开排版。",
+      "示例文本描述的是工具循环这一常见工作方式，没有引用真实论文或产品文档。"
+    ],
+    "opinion": "示例判断：理解工具循环，有助于判断失败是出在观察、工具还是下一步决策；它不能单独说明某个产品好不好用。",
+    "worth_trying": "conditional",
+    "audience": "想弄清智能体为何会中途改主意、重复调用工具的读者。",
+    "limits": "不同运行框架的循环细节并不相同。示例没有覆盖具体框架的实现。"
+  }
+}

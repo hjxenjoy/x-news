@@ -1,6 +1,12 @@
 import {
+  CATALOG_KIND_LABELS,
+  CATALOG_KINDS,
   KIND_LABELS,
+  NEWS_SECTION_KEYS,
   SECTION_LABELS,
+  WORTH_TRYING_LABELS,
+  type CatalogItem,
+  type CatalogKind,
   type Report,
   type ReportItem,
   type ReportKind,
@@ -54,6 +60,9 @@ function navCurrent(path: string, href: string): boolean {
   if (href === "/monthly" && path.startsWith("/r/monthly-")) {
     return true;
   }
+  if (href === "/skills" && (path === "/skills" || path.startsWith("/skills/"))) {
+    return true;
+  }
   return false;
 }
 
@@ -76,13 +85,14 @@ function allItems(report: Report): Array<{
   sectionKey: keyof ReportSections;
   sectionLabel: string;
 }> {
-  return SECTION_LABELS.flatMap(({ key, label }) =>
-    report.sections[key].map((item) => ({
+  return NEWS_SECTION_KEYS.flatMap((key) => {
+    const label = SECTION_LABELS.find((section) => section.key === key)?.label ?? key;
+    return report.sections[key].map((item) => ({
       item,
       sectionKey: key,
       sectionLabel: label,
-    })),
-  );
+    }));
+  });
 }
 
 function pickLead(report: Report): {
@@ -160,7 +170,7 @@ function sourceLine(item: ReportItem): string {
   return `<p class="source-line">${bits.join("")}</p>`;
 }
 
-function engagementLine(item: ReportItem): string {
+function engagementLine(item: { engagement?: ReportItem["engagement"] }): string {
   const engagement = item.engagement;
   if (!engagement) {
     return "";
@@ -202,6 +212,119 @@ function developerNote(item: ReportItem): string {
   </aside>`;
 }
 
+function catalogSourceLine(item: CatalogItem): string {
+  const bits: string[] = [];
+  const name = item.source_name ? displayText(item.source_name) : "";
+  const account = `<span class="account">${displayText(item.source_account)}</span>`;
+  bits.push(`<span>${[name, account].filter(Boolean).join(" · ")}</span>`);
+  bits.push(`<a href="${escapeHtml(item.source_url)}" rel="noopener noreferrer">原文</a>`);
+  bits.push(`<span>${escapeHtml(formatBeijingTime(item.timestamp))}</span>`);
+  return `<p class="source-line">${bits.join("")}</p>`;
+}
+
+function evaluationBlock(item: CatalogItem): string {
+  const facts = item.evaluation.facts.map((fact) => `<li>${displayText(fact)}</li>`).join("");
+  const worth = item.evaluation.worth_trying
+    ? `<span class="seal">${WORTH_TRYING_LABELS[item.evaluation.worth_trying]}</span>`
+    : "";
+  const meta = [
+    item.evaluation.audience
+      ? `<div><dt>适合谁</dt><dd>${displayText(item.evaluation.audience)}</dd></div>`
+      : "",
+    item.evaluation.limits
+      ? `<div><dt>限度</dt><dd>${displayText(item.evaluation.limits)}</dd></div>`
+      : "",
+  ]
+    .filter(Boolean)
+    .join("");
+  return `<section class="eval-block">
+    <header class="eval-head">
+      <h4>评鉴</h4>
+      ${worth}
+    </header>
+    <div class="split">
+      <section class="fact-box">
+        <h3>事实</h3>
+        <ul>${facts}</ul>
+      </section>
+      <section class="opinion-box">
+        <h3>观点</h3>
+        <p>${displayText(item.evaluation.opinion)}</p>
+      </section>
+    </div>
+    ${meta ? `<dl class="eval-meta">${meta}</dl>` : ""}
+  </section>`;
+}
+
+function relatedLinksLine(item: CatalogItem): string {
+  if (!item.related_links || item.related_links.length === 0) {
+    return "";
+  }
+  return `<p class="catalog-reports">相关链接 ${item.related_links
+    .map(
+      (href, index) =>
+        `<a href="${escapeHtml(href)}" rel="noopener noreferrer">${index + 1}</a>`,
+    )
+    .join("、")}</p>`;
+}
+
+function catalogMedia(item: CatalogItem, className = "media"): string {
+  if (item.image?.src) {
+    const alt = item.image.alt || item.title;
+    const credit = item.image.credit
+      ? `<figcaption>${displayText(item.image.credit)}</figcaption>`
+      : "";
+    return `<figure class="${className}">
+      <img src="${escapeHtml(item.image.src)}" alt="${escapeHtml(alt)}" loading="lazy">
+      ${credit}
+    </figure>`;
+  }
+  return `<figure class="${className} media-plate">${plate(item.title, CATALOG_KIND_LABELS[item.kind])}</figure>`;
+}
+
+function renderCatalogStory(item: CatalogItem, variant: "feature" | "brief"): string {
+  const reportLinks =
+    item.report_slugs && item.report_slugs.length > 0
+      ? `<p class="catalog-reports">亦见于 ${item.report_slugs
+          .map((slug) => `<a href="/r/${escapeHtml(slug)}">${escapeHtml(slug)}</a>`)
+          .join("、")}</p>`
+      : "";
+  return `<article class="story story-${variant} catalog-story" id="${escapeHtml(item.id)}">
+    ${catalogMedia(item, variant === "brief" ? "media media-brief" : "media")}
+    <div class="story-copy">
+      <p class="story-kicker">${CATALOG_KIND_LABELS[item.kind]}${item.is_sample ? " · 示例" : ""}</p>
+      <h3><a href="/skills/${escapeHtml(item.id)}">${displayText(item.title)}</a></h3>
+      ${catalogSourceLine(item)}
+      ${engagementLine(item)}
+      <p class="summary">${displayText(item.summary)}</p>
+      ${item.excerpt ? `<blockquote class="excerpt"><p>${displayText(item.excerpt)}</p></blockquote>` : ""}
+      ${item.verification ? `<p class="verify"><span>核对</span>${displayText(item.verification)}</p>` : ""}
+      ${evaluationBlock(item)}
+      ${relatedLinksLine(item)}
+      ${reportLinks}
+    </div>
+  </article>`;
+}
+
+function catalogFilters(active?: CatalogKind): string {
+  const allCurrent = !active ? ` aria-current="page"` : "";
+  const links = [
+    `<a href="/skills"${allCurrent}>全部</a>`,
+    ...CATALOG_KINDS.map((kind) => {
+      const current = active === kind ? ` aria-current="page"` : "";
+      return `<a href="/skills?kind=${kind}"${current}>${CATALOG_KIND_LABELS[kind]}</a>`;
+    }),
+  ];
+  return `<nav class="kind-filters" aria-label="按类别筛选">${links.join("")}</nav>`;
+}
+
+export function catalogKindFromQuery(value: string | null): CatalogKind | undefined {
+  if (!value) {
+    return undefined;
+  }
+  return CATALOG_KINDS.includes(value as CatalogKind) ? (value as CatalogKind) : undefined;
+}
+
 function layout(options: {
   title: string;
   path: string;
@@ -214,6 +337,7 @@ function layout(options: {
     ["/daily", "日报"],
     ["/weekly", "周报"],
     ["/monthly", "月报"],
+    ["/skills", "技巧"],
   ]
     .map(([href, label]) => {
       const current = navCurrent(options.path, href) ? ` aria-current="page"` : "";
@@ -231,7 +355,7 @@ function layout(options: {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>${escapeHtml(options.title)}</title>
-  <meta name="description" content="AI 资讯日报、周报和月报。公开阅读，无需登录。">
+  <meta name="description" content="AI 资讯日报、周报、月报，以及持续累积的智能体技巧与教程。公开阅读，无需登录。">
   ${canonical}
   <script>
     (function () {
@@ -266,7 +390,7 @@ function layout(options: {
         <p class="brand-mark">阅</p>
         <div>
           <h1><a href="/">AI 资讯报告</a></h1>
-          <p>日报、周报、月报。事实与观点分开写。</p>
+          <p>日报、周报、月报，以及技巧与教程。事实与观点分开写。</p>
         </div>
       </div>
     </header>
@@ -274,7 +398,7 @@ function layout(options: {
       ${options.body}
     </main>
     <footer class="site-footer">
-      <p>本站只保存和展示已写好的报告。标记为「示例」的页面用于检查版式，不是真实采集新闻。配图来自来源帖或官方发布页；没有真实图片时使用文字版。公开地址：<a href="${escapeHtml(options.siteOrigin)}">${escapeHtml(options.siteOrigin.replace(/^https:\/\//, ""))}</a></p>
+      <p>本站只保存和展示已写好的报告与目录条目。标记为「示例」的页面用于检查版式，不是真实采集内容。配图来自来源帖或官方发布页；没有真实图片时使用文字版。公开地址：<a href="${escapeHtml(options.siteOrigin)}">${escapeHtml(options.siteOrigin.replace(/^https:\/\//, ""))}</a></p>
     </footer>
   </div>
   <script src="/theme.js" defer></script>
@@ -323,6 +447,7 @@ function coverStory(report: Report | undefined, kind: ReportKind, featured: bool
 export function renderHome(
   latest: Record<ReportKind, Report | undefined>,
   siteOrigin: string,
+  catalogCount = 0,
 ): string {
   return layout({
     title: "AI 资讯报告",
@@ -332,6 +457,7 @@ export function renderHome(
     body: `<section class="home-intro">
       <p class="issue-kicker">本期目录</p>
       <h2>先读最新一份，旧刊仍按原网址保存。</h2>
+      <p class="deck">智能体技能、用法、原理、技巧、文章和教程另收入 <a href="/skills">技巧与教程目录</a>，目前 ${catalogCount} 条。同一条目只保存一次。</p>
     </section>
     <section class="home-covers">
       ${coverStory(latest.daily, "daily", true)}
@@ -398,7 +524,11 @@ function renderStory(
   </article>`;
 }
 
-export function renderReport(report: Report, siteOrigin: string): string {
+export function renderReport(
+  report: Report,
+  siteOrigin: string,
+  catalogById: Map<string, CatalogItem> = new Map(),
+): string {
   const sampleNotice = report.is_sample
     ? `<div class="notice"><strong>示例报告。</strong> 本页用于检查版式，内容是虚构的，不是真实采集新闻。</div>`
     : "";
@@ -416,6 +546,33 @@ export function renderReport(report: Report, siteOrigin: string): string {
   }).join("");
 
   const sections = SECTION_LABELS.map(({ key, label, index }) => {
+    if (key === "skills_tutorials") {
+      const ids = report.sections.skills_tutorials;
+      const items = ids
+        .map((id) => catalogById.get(id))
+        .filter((item): item is CatalogItem => Boolean(item));
+      const missing = ids.filter((id) => !catalogById.has(id));
+      let body = "";
+      if (ids.length === 0) {
+        body = `<p class="empty">本栏暂无条目。</p>`;
+      } else {
+        body = items
+          .map((item, itemIndex) => renderCatalogStory(item, itemIndex === 0 ? "feature" : "brief"))
+          .join("");
+        if (missing.length > 0) {
+          body += `<p class="empty">有 ${missing.length} 条目录引用尚未写入目录库。</p>`;
+        }
+      }
+      return `<section class="section" id="${key}">
+        <header class="section-head">
+          <span>${index}</span>
+          <h2>${label}</h2>
+        </header>
+        <p class="help">智能体技能、用法、原理、技巧、文章和教程。条目正文保存在目录中，报告只引用同一编号。完整目录见 <a href="/skills">/skills</a>。</p>
+        <div class="story-list">${body}</div>
+      </section>`;
+    }
+
     const items = report.sections[key].filter((item) => item !== lead?.item);
     const hint =
       key === "new_harnesses"
@@ -481,6 +638,78 @@ export function renderReport(report: Report, siteOrigin: string): string {
           </section>
         </div>
       </section>
+    </article>`,
+  });
+}
+
+export function renderCatalog(
+  items: CatalogItem[],
+  siteOrigin: string,
+  kind?: CatalogKind,
+): string {
+  const sampleNotice = items.some((item) => item.is_sample)
+    ? `<div class="notice"><strong>含示例条目。</strong> 标有「示例」的内容用于检查版式，不是真实采集。</div>`
+    : "";
+  const kindIndexes = ["壹", "贰", "叁", "肆", "伍", "陆"];
+  const grouped = (kind ? [kind] : CATALOG_KINDS)
+    .map((groupKind) => {
+      const groupItems = items.filter((item) => item.kind === groupKind);
+      const body =
+        groupItems.length === 0
+          ? `<p class="empty">这一类暂时没有条目。</p>`
+          : groupItems
+              .map((item, index) => renderCatalogStory(item, index === 0 ? "feature" : "brief"))
+              .join("");
+      const indexLabel = kindIndexes[CATALOG_KINDS.indexOf(groupKind)] ?? "";
+      return `<section class="section" id="${groupKind}">
+        <header class="section-head">
+          <span>${indexLabel}</span>
+          <h2>${CATALOG_KIND_LABELS[groupKind]}</h2>
+        </header>
+        <div class="story-list">${body}</div>
+      </section>`;
+    })
+    .join("");
+
+  return layout({
+    title: kind
+      ? `${CATALOG_KIND_LABELS[kind]} · 技巧与教程`
+      : "技巧与教程 · AI 资讯报告",
+    path: "/skills",
+    canonicalPath: kind ? `/skills?kind=${kind}` : "/skills",
+    siteOrigin,
+    body: `${sampleNotice}
+    <section class="home-intro">
+      <p class="issue-kicker">持续累积</p>
+      <h2>技巧与教程目录</h2>
+      <p class="deck">这里保存从 X 收集的智能体技能、用法、原理、技巧、文章和教程。每条都分开写事实与观点，并说明是否值得尝试、适合谁、限度在哪里。同一来源只保留一条。</p>
+    </section>
+    ${catalogFilters(kind)}
+    ${items.length === 0 ? `<p class="empty">目录暂时没有条目。</p>` : grouped}`,
+  });
+}
+
+export function renderCatalogItem(item: CatalogItem, siteOrigin: string): string {
+  const sampleNotice = item.is_sample
+    ? `<div class="notice"><strong>示例条目。</strong> 本页用于检查版式，内容是虚构的，不是真实采集。</div>`
+    : "";
+  return layout({
+    title: `${item.title} · 技巧与教程`,
+    path: `/skills/${item.id}`,
+    canonicalPath: `/skills/${item.id}`,
+    siteOrigin,
+    body: `${sampleNotice}
+    <article class="report">
+      <header class="issue-head">
+        <p class="issue-kicker">${CATALOG_KIND_LABELS[item.kind]}</p>
+        <h2>${displayText(item.title)}</h2>
+        <p class="meta">
+          ${item.is_sample ? sampleBadge(true) : ""}
+          <span>收入 ${escapeHtml(formatBeijingTime(item.collected_at))}</span>
+        </p>
+      </header>
+      ${renderCatalogStory(item, "feature")}
+      <p class="help"><a href="/skills">返回目录</a></p>
     </article>`,
   });
 }

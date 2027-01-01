@@ -7,5 +7,6 @@ dist/
 .env
 .env.*
 !.env.example
+catalog/preview/
 *.log
 .DS_Store

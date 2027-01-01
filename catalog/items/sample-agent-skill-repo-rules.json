@@ -1,0 +1,24 @@
+{
+  "id": "sample-agent-skill-repo-rules",
+  "kind": "agent_skill",
+  "title": "【示例】把仓库约定写成可复用的智能体技能",
+  "summary": "这是用于检查「智能体技能」版式的示例条目，并非真实采集。示例文本描述一份虚构技能：把仓库的目录约定、测试命令和禁止改动的文件写成智能体可读取的技能说明。",
+  "source_url": "https://x.com/example/status/5001",
+  "timestamp": "2026-12-27T09:40:00+08:00",
+  "source_account": "@example",
+  "source_name": "示例账号",
+  "excerpt": "Sample post: package repository conventions as a reusable agent skill.",
+  "is_sample": true,
+  "collected_at": "2026-12-27T21:00:00+08:00",
+  "report_slugs": ["daily-2026-12-27", "monthly-2026-12"],
+  "evaluation": {
+    "facts": [
+      "本条是示例，来源链接指向虚构账号 @example。",
+      "示例文本把技能定义成可重复读取的仓库约定，而不是一次对话里的口头提醒。"
+    ],
+    "opinion": "示例判断：把稳定约定写成技能，比每次在提示词里重述更省事；但技能本身不会自动保证智能体遵守。",
+    "worth_trying": "conditional",
+    "audience": "已经在用编程智能体、并且仓库约定经常被忘掉的开发者。",
+    "limits": "示例内容不能当作真实技能发布。真实技能还需要对照仓库现状，并确认智能体运行框架是否支持该技能格式。"
+  }
+}
