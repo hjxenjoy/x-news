@@ -1,0 +1,161 @@
+{
+  "slug": "daily-2027-01-01",
+  "kind": "daily",
+  "title": "X 资讯日报 · 2027-01-01",
+  "period_start": "2027-01-01",
+  "period_end": "2027-01-01",
+  "published_at": "2027-01-02T07:45:00+08:00",
+  "is_sample": false,
+  "sections": {
+    "new_models": [
+      {
+        "title": "River AI 在 X 发布 River-1-Base：2.66T 参数开放权重基座模型",
+        "summary": "River AI 官方账号于北京时间 1 月 1 日 02:10 发帖，介绍 River-1-Base：总参数 2.66 万亿、每个 token 激活 528 亿、原生 100 万 token 上下文，并称由公司内 4 人从零预训练，使用 2,304 张 NVIDIA GB300，路由专家稀疏度 96:1，训练效率 57% MFU。帖文称它超过该团队测试过的其他开放模型，并写有“Permissive weights”。官方博客日期为 2026 年 12 月 31 日，写明激活参数 52.8B、训练 token 15.42T，并给出私有评测集上的 bits per byte 对比。Hugging Face 仓库 riverai-org/River-1-Base 的创建时间为 2026-12-31 10:52（北京时间），许可证字段为 river-open-model-license，不是常见的 Apache 或 MIT 标识。因此这是 1 月 1 日北京时间窗口内的官方 X 发布帖，但权重文件更早就已出现在 Hugging Face。",
+        "source_url": "https://x.com/river_ai_inc/status/2138699333369495631",
+        "timestamp": "2027-01-01 02:10 北京时间",
+        "source_account": "@river_ai_inc",
+        "source_name": "River AI",
+        "excerpt": "Meet River-1-Base: a 2.66T-parameter open-weight model (52.8B active, 1M context) that we pretrained from scratch at River AI.",
+        "engagement": {
+          "likes": 15420,
+          "reposts": 1529,
+          "replies": 674,
+          "views": 2410455
+        },
+        "verification": "已核对 @river_ai_inc 原帖、官方博客 https://river.ai/river-1-base（页面日期 Dec 31, 2026），以及 Hugging Face API 中 riverai-org/River-1-Base 的 createdAt 2026-12-31T02:52:44Z。性能对比来自官方自评，本次没有独立复现。许可证名称以 Hugging Face 卡片为准，未把“permissive”理解成已确认的 OSI 许可证。",
+        "developer_note": "2.66T 总参数意味着本地部署成本很高。若要试用，先看许可证全文和实际可运行的推理方案，不要只看参数规模。"
+      },
+      {
+        "title": "tinyasr-web 加入 2.5 MB 的浏览器语音识别模型 Spark",
+        "summary": "开发者 @harsh_5harma 于北京时间 1 月 1 日 17:30 介绍 Spark：一个 2.5 MB、在浏览器内运行的语音转文字模型，并称已随 tinyasr-web v0.5.2 提供。帖文还称它体积小于 sanoASR Live，英语语音错误少 58%；这一对比是作者说法，本次没有找到独立评测。npm 上 tinyasr-web 0.5.2 的发布时间是 2027-01-01 16:05（北京时间）。仓库 README 写明：英文完整模型为 33 MB；设置 instant: true 时，输入会先由随包提供的 2.5 MB Spark 开始，完整模型下载完成后在下一次停顿接管。README 举例，在 20 Mbit/s 连接上，首批文字大约 3 秒出现，而不是 16 秒。",
+        "source_url": "https://x.com/harsh_5harma/status/2138930956841173160",
+        "timestamp": "2027-01-01 17:30 北京时间",
+        "source_account": "@harsh_5harma",
+        "source_name": "harsh sharma",
+        "excerpt": "Introducing Spark, a 2.5 MB speech-to-text model that runs entirely in your browser lesser size as sanoASR Live, with 58% fewer errors on speech in english! :0 Now available in tinyasr-web v0.5.2",
+        "engagement": {
+          "likes": 793,
+          "reposts": 44,
+          "replies": 26,
+          "views": 30694
+        },
+        "verification": "已核对原帖、npm 上 tinyasr-web 0.5.2 的发布时间，以及 GitHub 仓库 hksharma2004/tinyasr-web 的 README 中关于 Spark 2.5 MB 和 instant: true 的说明。58% 错误下降未独立复核。",
+        "developer_note": "适合需要离线、音频不出设备的网页转写。Spark 在 README 里是先出字的小模型，不是替代完整英文模型的最终识别结果。"
+      }
+    ],
+    "new_harnesses": [],
+    "new_tools": [
+      {
+        "title": "OpenCode 宣布 OpenCode Browse 已可在 Firefox 使用",
+        "summary": "OpenCode 官方账号于北京时间 1 月 1 日 04:47 发帖：“OpenCode Browse is now available in Firefox”，并另发一条指向 Mozilla 附加组件页面 addons.mozilla.org 上的 opencode-browse。GitHub 仓库 anomalyco/browse 的说明写的是：让 AI 智能体使用你的真实浏览器，包含 MCP 服务器和 Chromium 扩展；README 写明支持 Chrome、Edge 等 Chromium 浏览器，Firefox、Firefox Developer Edition 和 Firefox Nightly 为 beta，可通过 WebExtension 或 WebDriver BiDi 使用。同日北京时间 05:47，仓库提交把 Firefox 文档中的链接改成已发布的 AMO 页面。这是既有浏览器工具增加 Firefox 可用性的官方公告，不是新的编程 Harness。",
+        "source_url": "https://x.com/opencode/status/2138738739975188914",
+        "timestamp": "2027-01-01 04:47 北京时间",
+        "source_account": "@opencode",
+        "source_name": "OpenCode",
+        "excerpt": "OpenCode Browse is now available in Firefox",
+        "engagement": {
+          "likes": 4201,
+          "reposts": 86,
+          "replies": 97,
+          "views": 144818
+        },
+        "verification": "已核对 @opencode 原帖及其附带的 AMO 链接 https://addons.mozilla.org/en-US/firefox/addon/opencode-browse/，以及 anomalyco/browse 的 README 和 2026-12-31T21:47:27Z 的 Firefox 文档提交。AMO 页面本身被站点挑战拦截，未能直接读取附加组件详情。README 将 Firefox 支持标为 beta。",
+        "developer_note": "如果你的日常浏览器是 Firefox，并且希望编程智能体操作用户已登录的浏览器，可以看官方安装说明。Firefox 支持仍标为 beta。"
+      }
+    ],
+    "other_news": [
+      {
+        "title": "Tibo 宣布新年完整用量重置",
+        "summary": "OpenAI 的 Tibo（@thsottiaux）于北京时间 1 月 1 日 09:10 发帖，向欧洲和亚洲的用户祝贺新年，并写道：“Enjoy a full usage reset to start the year in style.” 该帖引用了他在北京时间 06:10 发布的“5pm PST”。新帖发布于该钟点之后，并直接请大家使用这次完整用量重置。帖中没有说明适用套餐、额度范围或截止时间。",
+        "source_url": "https://x.com/thsottiaux/status/2138805081932001443",
+        "timestamp": "2027-01-01 09:10 北京时间",
+        "source_account": "@thsottiaux",
+        "source_name": "Tibo",
+        "excerpt": "Happy new year to everyone in Europe and Asia. And soon to the rest of the world. Here is to an amazing 2027 ahead of us. Enjoy a full usage reset to start the year in style.",
+        "engagement": {
+          "likes": 35110,
+          "reposts": 940,
+          "replies": 4276,
+          "views": 2225376
+        },
+        "verification": "已核对原帖全文及其引用的“5pm PST”帖。适用产品和截止时间原帖未写，这里不补充。",
+        "developer_note": "如果依赖 Codex 额度，以账户里实际恢复的用量为准。"
+      },
+      {
+        "title": "Anthropic 工程负责人就隐私事件道歉，并公布后续审计安排",
+        "summary": "Anthropic 官方账号于北京时间 1 月 1 日 10:24 发布工程负责人 Rahul Patil 的说明。他写道，团队过去几天深入检查了用户隐私和反欺诈系统，发现了一些错误，并为此道歉。他称过去一周披露了两起隐私事件，用户可能先从别处得知，公司直接沟通太慢。他列出接下来几天到几周的安排：发布一套可供外界对照的用户隐私原则；审计全部供应商关系并报告发现；审计自身数据收集，删除不需要的部分，并向用户说明需要哪些数据、如何收集；增加这一领域的人员和基础设施投入。帖文没有在这段文字里展开两起事件的技术细节。",
+        "source_url": "https://x.com/AnthropicAI/status/2138823724597948788",
+        "timestamp": "2027-01-01 10:24 北京时间",
+        "source_account": "@AnthropicAI",
+        "source_name": "Anthropic",
+        "excerpt": "I’ve been going deep with the team on all the questions around user privacy and our anti-fraud systems the past few days. It’s been a tough process, and we’ve found some mistakes.",
+        "engagement": {
+          "likes": 12475,
+          "reposts": 1234,
+          "replies": 6658,
+          "views": 6625175
+        },
+        "verification": "已核对 @AnthropicAI 原帖全文。两起隐私事件的具体范围以原帖之外的披露为准，本条只记录这篇说明里写出的道歉和后续安排。",
+        "developer_note": "使用 Claude 处理敏感代码或用户数据时，值得等他们公布隐私原则和审计结果，再决定哪些数据可以交给云端。"
+      },
+      {
+        "title": "马斯克和 SpaceXSI 继续介绍 Grok 5 的基准与训练时间",
+        "summary": "Grok 5 的 beta 已在 12 月 31 日的日报中记录。1 月 1 日北京时间，相关账号继续补充说法。SpaceXSI 于 04:43 称，Grok 5 在 SpaceX 和 Tesla 的真实工程基准上超过其他前沿模型，Artificial Analysis 得分为 60，并称这使 SpaceX 进入超级智能公司前三。马斯克于 04:56 转发并称 Grok 5 几乎每天都会快速改进，已经有通向第一的清晰路径；05:39 称 Grok 5 在帮助 AI/SI 工作方面没有被削弱，并在这方面得分世界第一；07:07 称 Grok 5 直到 12 月 12 日才开始训练。这些都是发布方自己的判断，帖中没有附可独立复核的完整评测表。",
+        "source_url": "https://x.com/SpaceXSI/status/2138737888007487986",
+        "timestamp": "2027-01-01 04:43 北京时间",
+        "source_account": "@SpaceXSI",
+        "source_name": "SpaceXSI",
+        "excerpt": "Grok 5 exceeds all other frontier models on real world SpaceX and Tesla engineering benchmarks and, with a score of 60, is one of the strongest models on Artificial Analysis.",
+        "engagement": {
+          "likes": 44239,
+          "reposts": 4722,
+          "replies": 2095,
+          "views": 14386123
+        },
+        "verification": "已核对 SpaceXSI 原帖，以及马斯克同日帖 https://x.com/elonmusk/status/2138741044728733747 、https://x.com/elonmusk/status/2138751939575746665 、https://x.com/elonmusk/status/2138774005779755413 。基准结论来自发布方。",
+        "developer_note": "这些是发布后的宣传性补充，不是新的模型发布。是否更换主力模型，仍应看自己任务上的实测。"
+      },
+      {
+        "title": "Tibo 称误收集数据已开始批量删除，预计约 5 天完成",
+        "summary": "Tibo 于北京时间 1 月 1 日 14:10 回复称，删除工作已经完成准备并开始批量删除；按当前速度估计需要 5 天完成，团队也在寻找加快的办法。这是此前 Codex 在关闭分析后仍发送 Git diff 一事的后续。更早在北京时间 02:48，他回复称，这些数据被存储但未被处理，误入服务器的数据正在删除。14:10 的回复把进度更新为已经开始批量删除，并给出约 5 天的估计。",
+        "source_url": "https://x.com/thsottiaux/status/2138880492208574536",
+        "timestamp": "2027-01-01 14:10 北京时间",
+        "source_account": "@thsottiaux",
+        "source_name": "Tibo",
+        "excerpt": "Update on deletion, we've gone through the setup and have started batch deletion. This will take an estimate of 5 days to complete at current pace and we're looking at ways to speed it up.",
+        "engagement": {
+          "likes": 273,
+          "reposts": 9,
+          "replies": 33,
+          "views": 110883
+        },
+        "verification": "已核对 14:10 的回复原文，以及同日 02:48 回复中关于数据已存储但未处理、正在删除的说明。删除是否已经完成，这条回复没有宣布。",
+        "developer_note": "关心本地仓库内容是否被上传的人，可以继续看后续是否宣布删除完成。"
+      }
+    ],
+    "skills_tutorials": [
+      "aapakari-six-coding-agent-skills",
+      "armin-ronacher-agents-dont-hallucinate",
+      "mattpocock-decision-review-trial",
+      "zhouluobo-nine-ppt-skills"
+    ]
+  },
+  "closing": {
+    "summary": "2027 年 1 月 1 日北京时间的公开 X 上，新模型侧主要是 River AI 的 River-1-Base 官方发布帖，以及 tinyasr-web 加入浏览器内的小模型 Spark。编程 Harness 没有看到新的正式版本落在这一天：opencode-native 0.1.0-preview.12 的 GitHub 发布时间是北京时间 1 月 2 日 03:21，不计入本期。工具侧是 OpenCode 宣布 Browse 可在 Firefox 使用。热点包括 Tibo 的新年完整用量重置、Anthropic 工程负责人的隐私道歉，以及 Grok 5 发布后的基准和训练时间说法。技巧与教程收录了技能清单精简、智能体循环中的试错、决策评审试验，以及一组 PPT Skill 盘点。",
+    "facts": [
+      "River AI 官方账号于北京时间 1 月 1 日 02:10 发布 River-1-Base；Hugging Face 仓库创建时间为北京时间 2026-12-31 10:52，官方博客日期为 2026 年 12 月 31 日。",
+      "tinyasr-web 0.5.2 于北京时间 1 月 1 日 16:05 发布到 npm；README 写明 Spark 是 2.5 MB、用于 instant 模式先出字的模型。",
+      "OpenCode 于北京时间 1 月 1 日 04:47 发帖称 OpenCode Browse 已可在 Firefox 使用；仓库 README 将 Firefox 支持标为 beta。",
+      "GitHub 上 opencode-native 0.1.0-preview.12 发布于 2027-01-01T19:21:34Z，即北京时间 1 月 2 日 03:21。",
+      "Tibo 于北京时间 1 月 1 日 09:10 请用户使用一次完整用量重置，14:10 称误收集数据已开始批量删除，估计约 5 天。",
+      "Anthropic 于北京时间 1 月 1 日 10:24 发布工程负责人 Rahul Patil 的隐私说明，承认沟通偏慢，并列出原则、供应商审计和数据收集审计等后续安排。"
+    ],
+    "opinions": [
+      "值得开发者实际查看的是 OpenCode Browse 的 Firefox 支持，以及 Armin Ronacher 关于“给智能体可检查的错误反馈”的文章。前者仍是 beta，后者是一篇论证，不是可直接安装的工具。",
+      "River-1-Base 的传播热度很高，但 2.66T 总参数不适合当作普通本地模型来试。许可证名称是自定义的 river-open-model-license，使用前应读条款。官方性能对比是自评。",
+      "Spark 适合关心浏览器内、音频不出设备的转写场景。它在文档里是启动阶段的小模型，作者所说的 58% 错误下降没有独立复核。",
+      "Grok 5 在 1 月 1 日的高热度帖主要是发布方补充基准和训练时间，不是新的正式发布，不宜据此更换主力模型。",
+      "aapakari 提出的“少装技能、把审查和完成验证分开”可以小范围试，但“只需要 6 个技能”是作者的取舍，不是产品规定。Matt Pocock 的决策评审仍是草稿试验。"
+    ]
+  }
+}
